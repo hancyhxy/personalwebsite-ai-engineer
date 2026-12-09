@@ -130,7 +130,7 @@
 <!-- ============ 03 AI PORTFOLIO (Now We Collide style) ============ -->
 <main id="ai" class="nwc">
 
-  <!-- ===== Content × AI: title → three blocks ===== -->
+  <!-- ===== Content × AI: title → chart → three blocks ===== -->
   <section id="cxai">
     <div class="cx-stage" id="stage">
       <div class="cx-title" id="cxtitle">
@@ -138,14 +138,30 @@
         <span class="x" id="wX">×</span>
         <span class="w" id="wA"><b>AI</b><i>practice</i></span>
       </div>
-      <div class="ix" id="ix">
-        <div class="ix-head"><span id="hC"><b>Content</b></span><span class="hx" id="hX">×</span><span id="hA"><b>AI</b></span><em id="hSub">three blocks, one logic</em></div>
-        <svg class="ix-line" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true"><line id="ixline" x1="0" y1="5" x2="1000" y2="5" pathLength="1"/></svg>
-        <div class="ix-grid">
-          <a class="ix-card" href="#studio"><span class="n">01</span><b>Content Studio</b><p>The industrial pipeline behind three accounts and real brand work. AI in every step.</p><span class="st">3 accounts · 6 steps · 3 brand cases</span></a>
-          <a class="ix-card" href="#business"><span class="n">02</span><b>AI Business</b><p>Pointing that studio at our own AI product, Hey Atu: we market it ourselves.</p><span class="st">1 product · 7 remakes · 4 platforms</span></a>
-          <a class="ix-card dim" href="#sketches"><span class="n">03</span><b>AI Sketches</b><p>Sites, apps and experiments. What most people do with AI; I do a lot of it.</p><span class="st">27+ repos · weekly posts</span></a>
-        </div>
+      <div class="plot" id="plot">
+        <svg class="grid" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+          <g class="gl"><line x1="250" y1="0" x2="250" y2="1000"/><line x1="0" y1="250" x2="1000" y2="250"/><line x1="500" y1="0" x2="500" y2="1000"/><line x1="0" y1="500" x2="1000" y2="500"/><line x1="750" y1="0" x2="750" y2="1000"/><line x1="0" y1="750" x2="1000" y2="750"/></g>
+          <line class="ax" x1="0" y1="1000" x2="1000" y2="1000"/>
+          <line class="ax" x1="0" y1="1000" x2="0" y2="0"/>
+          <path class="trend" id="trend" d="M 120 960 C 420 930, 640 900, 860 760"/>
+        </svg>
+        <a class="rg rg-c" href="#studio" style="--l:.31;--r:.82;--t:.04;--b:.30"><span><em>01</em> Content Studio</span></a>
+        <a class="rg rg-b" href="#business" style="--l:.53;--r:.995;--t:.38;--b:.96"><span><em>02</em> AI Business</span></a>
+        <a class="rg rg-s" href="#sketches" style="--l:.005;--r:.44;--t:.52;--b:.995"><span><em>03</em> AI Sketches</span></a>
+        <div class="ax-lbl ax-y-lbl" id="tC"><b>Content</b> narrative <em>make a thing → tell a story</em></div>
+        <div class="ax-lbl ax-x-lbl" id="tA"><b>AI</b> practice <em>tool · 2026 H1 → agent · 2026 H2</em></div>
+        <div class="trend-lbl" id="trendlbl">my practice, 2025 → now</div>
+        <div class="readout" id="readout"></div>
+        <a class="dot" id="d-techfest" data-blk="s" style="--x:0.12;--y:0.24" href="/project-scrollcarousel.html?project=16" target="_blank" rel="noopener"><span class="sq" style="background-image:url('/gallery/tech-fest-ai-showcase/public/cover.jpg');background-position:center"></span><span class="lbl"><b>Tech Fest installation</b><small>Web + Flask + ESP32 screens</small></span></a>
+        <a class="dot" id="d-assistant" data-blk="s" style="--x:0.3;--y:0.38" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener" data-todo="linkedin"><span class="sq" style="background-image:url('/gallery/portfolio-ai-assistant/public/cover.png');background-position:left center"></span><span class="lbl"><b>Portfolio AI assistant</b><small>Claude Code ↔ Figma MCP, in a day</small></span></a>
+        <a class="dot" id="d-drum" data-blk="s" style="--x:0.29;--y:0.11" href="https://hancyhxy.github.io/virtual_band/" target="_blank" rel="noopener"><span class="sq" style="background-image:url('/gallery/interactive-virtual-drum-kit/public/cover.png');background-position:center"></span><span class="lbl"><b>Webcam drum kit</b><small>Hand tracking + audio-reactive visuals</small></span></a>
+        <a class="dot" id="d-revive" data-blk="c" style="--x:0.4;--y:0.84" href="#studio"><span class="sq" style="background-image:url('media/studio/revive.jpg');background-position:center 30%"></span><span class="lbl"><b>RéVive brand film</b><small>Brief + references → outline → cut on the beat</small></span></a>
+        <a class="dot" id="d-swisse" data-blk="c" style="--x:0.56;--y:0.88" href="#studio"><span class="sq" style="background-image:url('media/studio/swisse.jpg');background-position:center 30%"></span><span class="lbl"><b>Swisse brand film</b><small>Same pipeline, different script</small></span></a>
+        <a class="dot" id="d-editing" data-blk="c" style="--x:0.72;--y:0.8" href="/project-scrollcarousel.html?project=17" target="_blank" rel="noopener"><span class="sq" style="background-image:url('/assets/images/ai-assisted-video-editing/editable-timeline.jpg');background-position:center"></span><span class="lbl"><b>AI editing workflow</b><small>Footage library → brief → editable cut</small></span></a>
+        <a class="dot" id="d-remake" data-blk="b" style="--x:0.62;--y:0.5" href="#business"><span class="sq" style="background-image:url('media/remake-ep02.jpg');background-position:center 85%"></span><span class="lbl"><b>Aesthetic Remake</b><small>Weekly one-prompt remakes, everywhere</small></span></a>
+        <a class="dot" id="d-market" data-blk="b" style="--x:0.78;--y:0.32" href="https://heyatu.com/market" target="_blank" rel="noopener"><span class="sq" style="background-image:url('https://heyatu.com/market/media/x-2122943582156034441/market-share.jpg');background-position:center"></span><span class="lbl"><b>Hey Atu Market</b><small>Curated AI-built work, Editor's Picks</small></span></a>
+        <a class="dot" id="d-autoedit" data-blk="b" style="--x:0.9;--y:0.45" href="https://heyatu.com/" target="_blank" rel="noopener"><span class="sq" style="background-image:url('media/atu-auto-edit.jpg');background-position:center"></span><span class="lbl"><b>Auto Edit skill</b><small>Our own Step 05, published</small></span></a>
+        <a class="dot" id="d-heyatu" data-blk="b" style="--x:0.9;--y:0.16" href="https://heyatu.com/" target="_blank" rel="noopener"><span class="sq" style="background-image:url('media/atu-overview.jpg');background-position:center"></span><span class="lbl"><b>Hey Atu</b><small>A personal agent on your own Mac</small></span></a>
       </div>
     </div>
   </section>

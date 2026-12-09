@@ -191,56 +191,110 @@
   x = target = -progress() * (n - 1) * innerWidth;
   kick();
 
-  /* ---------- 03 Content × AI: title decomposes into three blocks ---------- */
-  const cx = $('#cxai'), stage = $('#stage'), ix = $('#ix');
+  /* ---------- 03 Content × AI: title → chart → three regions → zoom into block 01 ---------- */
+  const cx = $('#cxai'), stage = $('#stage'), plot = $('#plot');
   const wC = $('#wC'), wA = $('#wA'), wX = $('#wX');
-  const hC = $('#hC'), hA = $('#hA'), hX = $('#hX'), hSub = $('#hSub'), ixLine = $('#ixline');
-  const cards = [...ix.querySelectorAll('.ix-card')];
+  const tC = $('#tC'), tA = $('#tA');
+  const grid = plot.querySelector('.gl'), axes = [...plot.querySelectorAll('.ax')];
+  const trend = $('#trend'), trendLbl = $('#trendlbl');
+  const dots = [...plot.querySelectorAll('.dot')];
+  const regions = [...plot.querySelectorAll('.rg')];
+  [...axes, trend].forEach(el => el.setAttribute('pathLength', '1'));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
   const ease = t => 1 - Math.pow(1 - t, 3);
   const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const back = t => { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  const back = t => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
   let geo = null;
 
   function measure() {
-    [wC, wA, wX].forEach(el => el.style.transform = '');
-    const to = (w, t) => {
-      const a = w.querySelector('b') ? w.querySelector('b').getBoundingClientRect() : w.getBoundingClientRect();
-      const b = (t.querySelector('b') || t).getBoundingClientRect();
+    const saved = plot.style.transform;
+    plot.style.transform = '';
+    [wC, wA, wX, ...dots].forEach(el => el.style.transform = '');
+    const sr = stage.getBoundingClientRect(), pr = plot.getBoundingClientRect();
+    plot.style.setProperty('--pw', pr.width + 'px');
+    plot.style.setProperty('--ph', pr.height + 'px');
+    const word = (w, tt) => {
+      const a = w.querySelector('b').getBoundingClientRect(), b = tt.querySelector('b').getBoundingClientRect();
       return { dx: b.left - a.left, dy: b.top - a.top, s: b.height / a.height };
     };
-    geo = { C: to(wC, hC), A: to(wA, hA), X: to(wX, hX) };
+    const cxs = sr.left + sr.width / 2, cys = sr.top + sr.height / 2;
+    geo = {
+      C: word(wC, tC), A: word(wA, tA),
+      dots: dots.map(d => { const r = d.getBoundingClientRect(); return { ox: cxs - (r.left + r.width / 2), oy: cys - (r.top + r.height / 2) }; })
+    };
+    plot.style.transform = saved;
   }
 
-  function renderIntro() {
+  function renderChart() {
     if (!geo) measure();
     const total = cx.offsetHeight - innerHeight;
-    const p = reduce ? 1 : clamp(-cx.getBoundingClientRect().top / total);
+    const p = reduce ? 0.88 : clamp(-cx.getBoundingClientRect().top / total);
+
+    // 1. words arrive: blur → sharp
     const rev = (a, b) => { const k = ease(seg(p, a, b)); return { k, f: `blur(${(1 - k) * 14}px)`, y: (1 - k) * 36 }; };
-    const rc = rev(0, 0.1), rx = rev(0.08, 0.16), ra = rev(0.13, 0.23);
-    const m = inOut(seg(p, 0.3, 0.5));
-    const handoff = seg(p, 0.48, 0.53);
+    const rc = rev(0, 0.07), rx = rev(0.05, 0.11), ra = rev(0.09, 0.16);
+    // 2. decompose into axes
+    const m = inOut(seg(p, 0.19, 0.33));
     const place = (el, r, g) => {
-      el.style.opacity = r.k * (1 - handoff);
+      el.style.opacity = r.k * (1 - seg(p, 0.31, 0.35));
       el.style.filter = r.f;
       el.style.transform = `translate(${g.dx * m}px,${g.dy * m + r.y * (1 - m)}px) scale(${1 + (g.s - 1) * m})`;
-      const i = el.querySelector('i'); if (i) i.style.opacity = 1 - seg(p, 0.28, 0.34);
+      el.querySelector('i').style.opacity = 1 - seg(p, 0.19, 0.24);
     };
-    place(wC, rc, geo.C); place(wA, ra, geo.A); place(wX, rx, geo.X);
-    [hC, hA, hX].forEach(h => h.style.opacity = handoff);
-    hSub.style.opacity = seg(p, 0.52, 0.6);
-    ixLine.style.strokeDashoffset = 1 - inOut(seg(p, 0.5, 0.66));
-    cards.forEach((c, i) => {
-      const t = seg(p, 0.56 + i * 0.07, 0.72 + i * 0.07), e = back(t);
-      c.style.opacity = clamp(t * 2.5);
-      c.style.transform = `translateY(${(1 - e) * 120}px) rotate(${(1 - e) * (i - 1) * 6}deg) scale(${0.85 + 0.15 * e})`;
+    place(wC, rc, geo.C); place(wA, ra, geo.A);
+    wX.style.opacity = rx.k * (1 - seg(p, 0.18, 0.23));
+    wX.style.filter = rx.f;
+    wX.style.transform = `translateY(${rx.y}px) rotate(${seg(p, 0.18, 0.25) * 90}deg) scale(${1 - seg(p, 0.18, 0.25) * .6})`;
+    tC.style.opacity = tA.style.opacity = seg(p, 0.31, 0.36);
+    axes.forEach(a => a.style.strokeDashoffset = 1 - ease(seg(p, 0.24, 0.38)));
+    grid.style.opacity = ease(seg(p, 0.3, 0.42));
+    // 3. works fly in with a spring
+    dots.forEach((d, i) => {
+      const t = seg(p, 0.36 + i * 0.024, 0.46 + i * 0.024);
+      const e = back(t), g = geo.dots[i];
+      d.style.opacity = clamp(t * 3);
+      d.style.transform = `translate(-50%,-50%) translate(${g.ox * (1 - e)}px,${g.oy * (1 - e)}px) scale(${0.25 + 0.75 * e}) rotate(${(1 - e) * -18}deg)`;
+      d.style.pointerEvents = t > 0.9 ? 'auto' : 'none';
     });
-    ix.classList.toggle('on', p > 0.8);
+    // 4. the logic: trend arrow, then three regions = three blocks
+    trend.style.strokeDashoffset = 1 - inOut(seg(p, 0.62, 0.72));
+    trendLbl.style.opacity = ease(seg(p, 0.68, 0.74));
+    regions.forEach((r, i) => {
+      const k = back(seg(p, 0.72 + i * 0.03, 0.8 + i * 0.03));
+      r.style.opacity = clamp(k);
+      r.style.transform = `scale(${0.94 + 0.06 * k})`;
+      r.classList.toggle('on', k > 0.9);
+    });
+    // 5. zoom into block 01 and hand over to the section
+    const z = inOut(seg(p, 0.9, 1));
+    plot.style.transformOrigin = '56.5% 17%';
+    plot.style.transform = `translate(-50%,-50%) scale(${1 + z * 2.6})`;
+    plot.style.opacity = 1 - seg(p, 0.95, 1);
+    plot.style.filter = z > 0 ? `blur(${z * 4}px)` : '';
   }
-  addEventListener('scroll', renderIntro, { passive: true });
-  addEventListener('resize', () => { geo = null; renderIntro(); });
-  document.fonts && document.fonts.ready.then(() => { geo = null; renderIntro(); });
-  renderIntro();
+  addEventListener('scroll', renderChart, { passive: true });
+  addEventListener('resize', () => { geo = null; renderChart(); });
+  document.fonts && document.fonts.ready.then(() => { geo = null; renderChart(); });
+  renderChart();
+
+  // hover a work: coordinates readout; hover a region: light up its works
+  const readout = $('#readout');
+  dots.forEach(d => {
+    d.addEventListener('mouseenter', () => {
+      plot.classList.add('hovering');
+      const x = Math.round(parseFloat(d.style.getPropertyValue('--x')) * 100);
+      const y = Math.round(parseFloat(d.style.getPropertyValue('--y')) * 100);
+      readout.innerHTML = `AI → agent&nbsp;&nbsp;${x}<br>Content → story&nbsp;&nbsp;${y}`;
+      readout.classList.add('on');
+    });
+    d.addEventListener('mouseleave', () => { plot.classList.remove('hovering'); readout.classList.remove('on'); });
+  });
+  const blkOf = { 'rg-c': 'c', 'rg-b': 'b', 'rg-s': 's' };
+  regions.forEach(r => {
+    const blk = blkOf[[...r.classList].find(c => blkOf[c])];
+    r.addEventListener('mouseenter', () => { plot.classList.add('rg-hover'); dots.forEach(d => d.classList.toggle('hl', d.dataset.blk === blk)); });
+    r.addEventListener('mouseleave', () => plot.classList.remove('rg-hover'));
+  });
 
   /* ---------- reveal-on-scroll, counters, pipeline rail ---------- */
   document.querySelectorAll('.tiles .tile').forEach((t, i) => t.style.transitionDelay = (i * 0.025) + 's');
