@@ -115,11 +115,11 @@
             <p>I started using AI in everything I make. Pick a thread:</p>
           </div>
           <div class="threads">
-            <a href="#ai-h1"><b>Prototypes</b><small>software &amp; hardware</small></a>
-            <a href="#ai-h2"><b>Agent products</b><small>Hey Atu · skills</small></a>
-            <a href="#ai-motion"><b>Motion</b><small>beat-synced, code-rendered</small></a>
-            <a href="#ai-taste"><b>Taste</b><small>Aesthetic Remake · Market</small></a>
-            <a href="#ai-content"><b>Content workflow</b><small>brief → cut → publish</small></a>
+            <a href="#cxai" data-focus="proto"><b>Prototypes</b><small>software &amp; hardware</small></a>
+            <a href="#cxai" data-focus="agent"><b>Agent products</b><small>Hey Atu · skills</small></a>
+            <a href="#cxai" data-focus="motion"><b>Motion</b><small>beat-synced edits</small></a>
+            <a href="#cxai" data-focus="taste"><b>Taste</b><small>Aesthetic Remake · Market</small></a>
+            <a href="#cxai" data-focus="content"><b>Content workflow</b><small>brief → cut → publish</small></a>
           </div>
         </div>
         </div>
@@ -131,128 +131,72 @@
 
 <!-- ============ 03 AI PORTFOLIO (Now We Collide style) ============ -->
 <main id="ai" class="nwc">
-  <header class="bar"><div class="wrap">
-    <b>XINYI HAN <span>×</span> NOW WE COLLIDE</b>
-    <nav><a href="#ai-h1">H1 2026</a><a href="#ai-h2">H2 2026</a><a href="#ai-motion">Motion</a><a href="#ai-taste">Taste</a><a href="#ai-content">Content</a></nav>
-  </div></header>
+  <section id="cxai">
+    <div class="cx-stage" id="stage">
 
-  <section class="hero"><div class="wrap">
-    <div class="ring"></div><div class="ring"></div>
-    <div class="eyebrow">AI portfolio · 2025 – now</div>
-    <h1 class="display">When design<br>and code <em>collide</em></h1>
-    <div class="shift">
-      <div><span>2026 · first half</span><b>Making things with AI</b><p>Vibe coding, design-to-code, one-prompt prototypes.</p></div>
-      <i>→</i>
-      <div class="now"><span>2026 · second half</span><b>Agents that keep working. People who judge.</b><p>Reusable skills, orchestrated pipelines, human approval, taste on top.</p></div>
-    </div>
-  </div></section>
+      <!-- title that decomposes into the axes -->
+      <div class="cx-title" id="cxtitle">
+        <span class="w" id="wC"><b>Content</b><i>narrative</i></span>
+        <span class="x" id="wX">×</span>
+        <span class="w" id="wA"><b>AI</b><i>practice</i></span>
+      </div>
 
-  <!-- H1 -->
-  <section class="block" id="ai-h1"><div class="wrap">
-    <div class="head"><div class="num">H1</div><h2 class="display">Making things with AI</h2>
-      <p class="why">Clickable directions in hours, across <strong>software and hardware</strong>.</p></div>
-    <div class="grid">
-      <!-- TODO linkedin: replace href with the LinkedIn post URL -->
-      <a class="card" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener">
-        <div class="img" style="background-image:url(/gallery/portfolio-ai-assistant/public/cover.png)"></div>
-        <div class="body"><h3>Claude Code ↔ Figma MCP</h3><p>Portfolio AI assistant, idea to working demo in a day.</p><span class="go">LinkedIn post →</span></div>
+      <div class="plot" id="plot">
+        <svg class="grid" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+          <g class="gl"><line x1="250" y1="0" x2="250" y2="1000"/><line x1="0" y1="250" x2="1000" y2="250"/><line x1="500" y1="0" x2="500" y2="1000"/><line x1="0" y1="500" x2="1000" y2="500"/><line x1="750" y1="0" x2="750" y2="1000"/><line x1="0" y1="750" x2="1000" y2="750"/></g>
+          <line class="ax ax-x" x1="0" y1="1000" x2="1000" y2="1000"/>
+          <line class="ax ax-y" x1="0" y1="1000" x2="0" y2="0"/>
+          <path class="trend" id="trend" d="M 380 845 C 520 815, 680 815, 800 830"/>
+        </svg>
+        <div class="q q1"><b>Stories</b> made with AI tools</div>
+        <div class="q q2"><b>Stories</b> run by agents</div>
+        <div class="q q3"><b>Things</b> made with AI tools</div>
+        <div class="q q4"><b>Products</b> that are agents</div>
+        <div class="ax-lbl ax-y-lbl" id="tC"><b>Content</b> narrative <em>make a thing → tell a story</em></div>
+        <div class="ax-lbl ax-x-lbl" id="tA"><b>AI</b> practice <em>tool · 2026 H1 → agent · 2026 H2</em></div>
+        <div class="trend-lbl" id="trendlbl">my practice, 2025 → now</div>
+        <div class="trend-head" id="trendhead"></div>
+        <div class="readout" id="readout"></div>
+      <a class="dot" id="d-techfest" data-i="0" data-tags="proto" style="--x:0.13;--y:0.27" href="/project-scrollcarousel.html?project=16" target="_blank" rel="noopener">
+        <span class="sq" style="background-image:url('/gallery/tech-fest-ai-showcase/public/cover.jpg');background-position:center"></span>
+        <span class="lbl"><b>Tech Fest installation</b><small>Web + Flask + ESP32 screens</small></span>
       </a>
-      <a class="card" href="/project-scrollcarousel.html?project=16" target="_blank" rel="noopener">
-        <div class="img" style="background-image:url(/gallery/tech-fest-ai-showcase/public/cover.jpg)"></div>
-        <div class="body"><h3>Phones, projected wall, ESP32 screens</h3><p>Live installation at the UTS Tech Fest. I built the web, backend and firmware.</p><span class="go">Case study →</span></div>
+      <a class="dot" id="d-assistant" data-i="1" data-tags="proto" style="--x:0.3;--y:0.32" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener" data-todo="linkedin">
+        <span class="sq" style="background-image:url('/gallery/portfolio-ai-assistant/public/cover.png');background-position:left center"></span>
+        <span class="lbl"><b>Portfolio AI assistant</b><small>Claude Code ↔ Figma MCP, in a day</small></span>
       </a>
-      <a class="card" href="https://github.com/hancyhxy" target="_blank" rel="noopener">
-        <div class="img" style="background-image:url(/gallery/interactive-virtual-drum-kit/public/cover.png)"></div>
-        <div class="body"><h3>Everything else on GitHub</h3><p>Web apps, iOS prototypes, hand-tracking experiments, side projects.</p><span class="go">GitHub →</span></div>
+      <a class="dot" id="d-beatsync" data-i="2" data-tags="motion" style="--x:0.22;--y:0.78" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener" data-todo="linkedin">
+        <span class="sq" style="background-image:url('media/beatsync-sydney.jpg');background-position:center"></span>
+        <span class="lbl"><b>Beat-synced motion</b><small>Shibuya × Sydney, cut to the beat</small></span>
       </a>
+      <a class="dot" id="d-remake" data-i="3" data-tags="taste" style="--x:0.46;--y:0.7" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener" data-todo="linkedin">
+        <span class="sq" style="background-image:url('media/remake-ep02.jpg');background-position:center 85%"></span>
+        <span class="lbl"><b>Aesthetic Remake</b><small>One-prompt remakes of work worth loving</small></span>
+      </a>
+      <a class="dot" id="d-market" data-i="4" data-tags="taste" style="--x:0.6;--y:0.46" href="https://heyatu.com/market" target="_blank" rel="noopener">
+        <span class="sq" style="background-image:url('https://heyatu.com/market/media/x-2122943582156034441/market-share.jpg');background-position:center"></span>
+        <span class="lbl"><b>Hey Atu Market</b><small>Curated AI-built work, Editor's Picks</small></span>
+      </a>
+      <a class="dot" id="d-editing" data-i="5" data-tags="content" style="--x:0.7;--y:0.84" href="/project-scrollcarousel.html?project=17" target="_blank" rel="noopener">
+        <span class="sq" style="background-image:url('/assets/images/ai-assisted-video-editing/editable-timeline.jpg');background-position:center"></span>
+        <span class="lbl"><b>AI editing workflow</b><small>Footage library → brief → editable cut</small></span>
+      </a>
+      <a class="dot" id="d-autoedit" data-i="6" data-tags="agent content" style="--x:0.87;--y:0.62" href="https://heyatu.com/" target="_blank" rel="noopener">
+        <span class="sq" style="background-image:url('media/atu-auto-edit.jpg');background-position:center"></span>
+        <span class="lbl"><b>Auto Edit skill</b><small>A reusable agent skill, published</small></span>
+      </a>
+      <a class="dot" id="d-heyatu" data-i="7" data-tags="agent" style="--x:0.9;--y:0.2" href="https://heyatu.com/" target="_blank" rel="noopener">
+        <span class="sq" style="background-image:url('media/atu-overview.jpg');background-position:center"></span>
+        <span class="lbl"><b>Hey Atu</b><small>A personal agent on your own Mac</small></span>
+      </a>
+      </div>
     </div>
-  </div></section>
-
-  <!-- H2 -->
-  <section class="block" id="ai-h2"><div class="wrap">
-    <div class="head"><div class="num">H2</div><h2 class="display">Agents that keep working</h2>
-      <p class="why">The shift you wrote about: <strong>orchestration, not tools</strong>. I design and prototype Hey Atu with a back-end engineer.</p></div>
-    <div class="grid">
-      <a class="card" href="https://heyatu.com/" target="_blank" rel="noopener">
-        <video class="img" src="media/atu-overview.mp4" poster="media/atu-overview.jpg" muted loop playsinline preload="none"></video>
-        <div class="body"><h3>Hey Atu</h3><p>A personal agent on your own Mac, run from your phone. Design, prototype and brand.</p><span class="go">heyatu.com →</span></div>
-      </a>
-      <a class="card" href="https://heyatu.com/" target="_blank" rel="noopener">
-        <video class="img" src="media/atu-auto-edit.mp4" poster="media/atu-auto-edit.jpg" muted loop playsinline preload="none"></video>
-        <div class="body"><h3>Auto Edit skill</h3><p>Footage and a script in, an editable first cut out. A reusable skill, published openly.</p><span class="go">heyatu.com →</span></div>
-      </a>
-      <a class="card" href="https://heyatu.com/market" target="_blank" rel="noopener">
-        <div class="img" style="background-image:url(https://heyatu.com/market/media/x-2122943582156034441/market-share.jpg)"></div>
-        <div class="body"><h3>Hey Atu Market</h3><p>Curated AI-built work people can run in one tap. I pick and remake the Editor's Picks.</p><span class="go">Market →</span></div>
-      </a>
-    </div>
-  </div></section>
-
-  <!-- Motion -->
-  <section class="block" id="ai-motion"><div class="wrap">
-    <div class="head"><div class="num">02</div><h2 class="display">Motion, on the beat</h2>
-      <p class="why">Beat-synced edits and code-rendered promos: <strong>motion that ships from a prompt and a timeline</strong>.</p></div>
-    <div class="grid motion">
-      <a class="card wide" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener">
-        <video class="img" src="media/beatsync-sydney.mp4" poster="media/beatsync-sydney.jpg" muted loop playsinline preload="none"></video>
-        <div class="body"><h3>Rainy Shibuya × Sydney Opera House</h3><p>A flat scene rebuilt in 3D, cut to the beat.</p><span class="go">LinkedIn post →</span></div>
-      </a>
-      <a class="card tall" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener">
-        <video class="img" src="media/beatsync-starboy.mp4" poster="media/beatsync-starboy.jpg" muted loop playsinline preload="none"></video>
-        <div class="body"><h3>Starboy beat-sync</h3><p>Vertical cut for social.</p><span class="go">LinkedIn post →</span></div>
-      </a>
-    </div>
-  </div></section>
-
-  <!-- Taste -->
-  <section class="block" id="ai-taste"><div class="wrap">
-    <div class="head"><div class="num">03</div><h2 class="display">Taste: Aesthetic Remake</h2>
-      <p class="why">A series where I find interactive work worth loving and rebuild it with one prompt. <strong>Knowing where AI stops and judgement starts.</strong></p></div>
-    <div class="covers">
-      <a data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep01.jpg" alt="Aesthetic Remake EP01"><span>EP01 · 3D footage sorter</span></a>
-      <a data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep02.jpg" alt="Aesthetic Remake EP02"><span>EP02 · Pixel trees</span></a>
-      <a data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep04.jpg" alt="Aesthetic Remake EP04"><span>EP04 · Pixel night dive</span></a>
-      <a data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep05.jpg" alt="Aesthetic Remake EP05"><span>EP05 · Shibuya × Sydney in 3D</span></a>
-      <a data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep06.jpg" alt="Aesthetic Remake EP06"><span>EP06 · Store site → live runway</span></a>
-    </div>
-  </div></section>
-
-  <!-- Content workflow -->
-  <section class="block" id="ai-content"><div class="wrap">
-    <div class="head"><div class="num">04</div><h2 class="display">Content, rebuilt with AI</h2>
-      <p class="why">The same idea as Collide AI, at creator scale. <strong>AI executes, people direct and approve.</strong></p></div>
-    <ul class="points">
-      <li>Brief → references → storyboard</li>
-      <li>Footage tagging → editable first cut</li>
-      <li>Copy &amp; covers per platform</li>
-      <li>Brand job tracking → reporting</li>
-    </ul>
-    <div class="grid" style="margin-top:28px">
-      <a class="card" href="/project-scrollcarousel.html?project=17" target="_blank" rel="noopener">
-        <div class="img" style="background-image:url(/assets/images/ai-assisted-video-editing/editable-timeline.jpg)"></div>
-        <div class="body"><h3>AI-assisted editing workflow</h3><p>Semantic footage library → story brief → editable multi-track timeline.</p><span class="go">Case study →</span></div>
-      </a>
-      <a class="card" href="https://www.douyin.com/video/7668967791668572864" target="_blank" rel="noopener">
-        <div class="img" style="background-image:url(/assets/images/ai-assisted-video-editing/cover.jpg)"></div>
-        <div class="body"><h3>The workflow, explained on Douyin</h3><p>118K views, 3K+ saves.</p><span class="go">Watch →</span></div>
-      </a>
-    </div>
-  </div></section>
-
-  <section class="block" id="more"><div class="wrap">
-    <div class="head"><div class="num">+</div><h2 class="display">If it comes up</h2></div>
-    <div class="links">
-      <a href="/work/" target="_blank" rel="noopener"><b>Alibaba &amp; ByteDance, in depth</b><span>Interactive case studies</span></a>
-      <a href="https://github.com/hancyhxy/content-style-slides" target="_blank" rel="noopener"><b>Content + Style slides</b><span>Markdown in, AI-generated pitch deck out</span></a>
-      <a href="https://hancyhxy.github.io/virtual_band/" target="_blank" rel="noopener"><b>Interactive drum kit</b><span>Webcam hand tracking + audio-reactive visuals</span></a>
-      <a href="https://www.linkedin.com/in/xinyi-han-601968166/" target="_blank" rel="noopener"><b>LinkedIn</b><span>Ongoing practice</span></a>
-    </div>
-    <p class="credits">Photos via Wikimedia Commons: Midtown Manhattan by Frank Schulenburg (CC BY-SA 4.0), West Lake by DXR (CC BY-SA 3.0), Sydney Harbour by Benh LIEU SONG (CC BY-SA 4.0).</p>
-  </div></section>
+  </section>
 
   <section class="cta"><div class="wrap">
     <h2 class="display">Let's collide.</h2>
-    <div class="btns"><a class="btn" href="mailto:xinyi.han0816@outlook.com">xinyi.han0816@outlook.com</a><a class="btn ghost" href="/">xyhan.com</a></div>
+    <div class="btns"><a class="btn" href="mailto:xinyi.han0816@outlook.com">xinyi.han0816@outlook.com</a><a class="btn ghost" href="https://github.com/hancyhxy" target="_blank" rel="noopener">GitHub</a><a class="btn ghost" href="https://www.linkedin.com/in/xinyi-han-601968166/" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="/">xyhan.com</a></div>
+    <p class="credits">Photos via Wikimedia Commons: Midtown Manhattan by Frank Schulenburg (CC BY-SA 4.0), West Lake by DXR (CC BY-SA 3.0), Sydney Harbour by Benh LIEU SONG (CC BY-SA 4.0).</p>
   </div></section>
 </main>
 

@@ -191,12 +191,115 @@
   x = target = -progress() * (n - 1) * innerWidth;
   kick();
 
-  /* ---------- videos play only when visible ---------- */
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
-  }), { threshold: 0.35 });
-  document.querySelectorAll('video').forEach(v => io.observe(v));
+  /* ---------- 03 Content × AI: title decomposes into a chart ---------- */
+  const cx = $('#cxai'), stage = $('#stage'), plot = $('#plot');
+  const wC = $('#wC'), wA = $('#wA'), wX = $('#wX');
+  const tC = $('#tC'), tA = $('#tA');
+  const grid = plot.querySelector('.gl'), axes = [...plot.querySelectorAll('.ax')];
+  const trend = $('#trend'), trendLbl = $('#trendlbl'), quads = [...plot.querySelectorAll('.q')];
+  const dots = [...plot.querySelectorAll('.dot')];
+  [...axes, trend].forEach(el => el.setAttribute('pathLength', '1'));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const back = t => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  let geo = null;
+
+  function measure() {
+    [wC, wA, wX, ...dots].forEach(el => el.style.transform = '');
+    const sr = stage.getBoundingClientRect();
+    const pr = plot.getBoundingClientRect();
+    plot.style.setProperty('--pw', pr.width + 'px');
+    plot.style.setProperty('--ph', pr.height + 'px');
+    const word = (w, t) => {
+      const a = w.querySelector('b').getBoundingClientRect(), b = t.querySelector('b').getBoundingClientRect();
+      return { dx: b.left - a.left, dy: b.top - a.top, s: b.height / a.height };
+    };
+    const cxs = sr.left + sr.width / 2, cys = sr.top + sr.height / 2;
+    geo = {
+      C: word(wC, tC), A: word(wA, tA),
+      dots: dots.map(d => { const r = d.getBoundingClientRect(); return { ox: cxs - (r.left + r.width / 2), oy: cys - (r.top + r.height / 2) }; })
+    };
+  }
+
+  function renderChart() {
+    if (!geo) measure();
+    const total = cx.offsetHeight - innerHeight;
+    const p = reduce ? 1 : clamp(-cx.getBoundingClientRect().top / total);
+
+    // 1. words arrive slowly: blur → sharp
+    const rev = (el, a, b) => {
+      const k = ease(seg(p, a, b));
+      return { k, f: `blur(${(1 - k) * 14}px)`, y: (1 - k) * 36 };
+    };
+    const rc = rev(wC, 0.0, 0.09), rx = rev(wX, 0.07, 0.14), ra = rev(wA, 0.12, 0.21);
+
+    // 2. decompose: Content → y axis, AI → x axis
+    const m = inOut(seg(p, 0.25, 0.43));
+    const place = (el, r, g) => {
+      el.style.opacity = r.k * (1 - seg(p, 0.41, 0.46));
+      el.style.filter = r.f;
+      const s = 1 + (g.s - 1) * m;
+      el.style.transform = `translate(${g.dx * m}px,${g.dy * m + r.y * (1 - m)}px) scale(${s})`;
+      el.querySelector('i').style.opacity = 1 - seg(p, 0.25, 0.31);
+    };
+    place(wC, rc, geo.C); place(wA, ra, geo.A);
+    wX.style.opacity = rx.k * (1 - seg(p, 0.24, 0.3));
+    wX.style.filter = rx.f;
+    wX.style.transform = `translateY(${rx.y}px) rotate(${seg(p, 0.24, 0.32) * 90}deg) scale(${1 - seg(p, 0.24, 0.32) * .6})`;
+    const lab = seg(p, 0.41, 0.47);
+    tC.style.opacity = tA.style.opacity = lab;
+
+    // 3. axes draw, grid fades in
+    axes.forEach(a => a.style.strokeDashoffset = 1 - ease(seg(p, 0.32, 0.5)));
+    grid.style.opacity = ease(seg(p, 0.4, 0.54));
+
+    // 4. works fly out of the title into their coordinates, with a spring overshoot
+    dots.forEach((d, i) => {
+      const t = seg(p, 0.47 + i * 0.033, 0.59 + i * 0.033);
+      const e = back(t), g = geo.dots[i];
+      d.style.opacity = clamp(t * 3);
+      d.style.transform = `translate(-50%,-50%) translate(${g.ox * (1 - e)}px,${g.oy * (1 - e)}px) scale(${0.25 + 0.75 * e}) rotate(${(1 - e) * -18}deg)`;
+      d.style.pointerEvents = t > 0.9 ? 'auto' : 'none';
+    });
+
+    // 5. the logic: quadrants and the trend arrow
+    quads.forEach((q, i) => q.style.opacity = ease(seg(p, 0.74 + i * 0.015, 0.84 + i * 0.015)));
+    trend.style.strokeDashoffset = 1 - inOut(seg(p, 0.8, 0.92));
+    trendLbl.style.opacity = ease(seg(p, 0.88, 0.95));
+    $('#trendhead').style.opacity = seg(p, 0.9, 0.93);
+  }
+  addEventListener('scroll', renderChart, { passive: true });
+  addEventListener('resize', () => { geo = null; renderChart(); });
+  document.fonts && document.fonts.ready.then(() => { geo = null; renderChart(); });
+  renderChart();
+
+  // hover: dim the rest, show coordinates like a data readout
+  const readout = $('#readout');
+  dots.forEach(d => {
+    d.addEventListener('mouseenter', () => {
+      plot.classList.add('hovering');
+      const x = Math.round(parseFloat(d.style.getPropertyValue('--x')) * 100);
+      const y = Math.round(parseFloat(d.style.getPropertyValue('--y')) * 100);
+      readout.innerHTML = `AI → agent&nbsp;&nbsp;${x}<br>Content → story&nbsp;&nbsp;${y}`;
+      readout.classList.add('on');
+    });
+    d.addEventListener('mouseleave', () => { plot.classList.remove('hovering'); readout.classList.remove('on'); });
+  });
+
+  // threads in chapter 04 jump to the chart and light up matching works
+  let focusTimer = 0;
+  document.querySelectorAll('[data-focus]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const tag = a.dataset.focus;
+    const to = cx.offsetTop + (cx.offsetHeight - innerHeight) * 0.97;
+    window.scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' });
+    clearTimeout(focusTimer);
+    plot.classList.add('focus');
+    dots.forEach(d => d.classList.toggle('on', d.dataset.tags.split(' ').includes(tag)));
+    focusTimer = setTimeout(() => plot.classList.remove('focus'), 4200);
+  }));
+  plot.addEventListener('mousemove', () => { if (plot.classList.contains('focus')) { clearTimeout(focusTimer); focusTimer = setTimeout(() => plot.classList.remove('focus'), 1200); } });
 
   /* ---------- Vimeo modal ---------- */
   const modal = $('#modal'), frame = $('#mframe');
