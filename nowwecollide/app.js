@@ -199,6 +199,7 @@
   const trend = $('#trend'), trendLbl = $('#trendlbl');
   const dots = [...plot.querySelectorAll('.dot')];
   const regions = [...plot.querySelectorAll('.rg')];
+  const quads = [...plot.querySelectorAll('.q')];
   [...axes, trend].forEach(el => el.setAttribute('pathLength', '1'));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
   const ease = t => 1 - Math.pow(1 - t, 3);
@@ -256,13 +257,14 @@
       d.style.transform = `translate(-50%,-50%) translate(${g.ox * (1 - e)}px,${g.oy * (1 - e)}px) scale(${0.25 + 0.75 * e}) rotate(${(1 - e) * -18}deg)`;
       d.style.pointerEvents = t > 0.9 ? 'auto' : 'none';
     });
-    // 4. the logic: trend arrow, then three regions = three blocks
+    // 4. the logic: quadrants, trend arrow, then a light frame around each block
+    quads.forEach((q, i) => q.style.opacity = ease(seg(p, 0.58 + i * 0.012, 0.66 + i * 0.012)));
     trend.style.strokeDashoffset = 1 - inOut(seg(p, 0.62, 0.72));
     trendLbl.style.opacity = ease(seg(p, 0.68, 0.74));
     regions.forEach((r, i) => {
-      const k = back(seg(p, 0.72 + i * 0.03, 0.8 + i * 0.03));
-      r.style.opacity = clamp(k);
-      r.style.transform = `scale(${0.94 + 0.06 * k})`;
+      const k = ease(seg(p, 0.74 + i * 0.03, 0.82 + i * 0.03));
+      r.style.opacity = k;
+      r.style.setProperty('--draw', k);
       r.classList.toggle('on', k > 0.9);
     });
     // 5. zoom into block 01 and hand over to the section
