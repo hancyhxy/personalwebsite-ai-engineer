@@ -128,18 +128,68 @@
   }
   $('#intro').addEventListener('click', () => { skipType = true; });
 
-  /* ---------- 02 horizontal journey ---------- */
+  /* ---------- 02 horizontal journey: spring-driven, with parallax and snap ---------- */
   const journey = $('#journey'), track = $('#track'), bar = $('#jbar');
-  const panels = track.children.length;
-  function onScroll() {
+  const panelEls = [...track.children];
+  const n = panelEls.length;
+  const bgs = panelEls.map(p => p.querySelector('.p-bg'));
+  const texts = panelEls.map(p => p.querySelector('.p-text'));
+  const sides = panelEls.map(p => p.querySelector('.p-grid > :last-child'));
+  let x = 0, v = 0, target = 0, raf = 0;
+
+  function progress() {
     const total = journey.offsetHeight - innerHeight;
-    const p = clamp(-journey.getBoundingClientRect().top / total);
-    track.style.transform = `translate3d(${-p * (panels - 1) * innerWidth}px,0,0)`;
-    bar.style.width = (p * 100) + '%';
+    return clamp(-journey.getBoundingClientRect().top / total);
   }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
+  function step() {
+    const W = innerWidth;
+    const p = progress();
+    target = -p * (n - 1) * W;
+    if (reduce) { x = target; v = 0; }
+    else { v += (target - x) * 0.085; v *= 0.78; x += v; }   // under-damped spring: a little overshoot
+    track.style.transform = `translate3d(${x}px,0,0)`;
+    bar.style.width = (p * 100) + '%';
+    const skew = clamp(-v * 0.04, -5, 5);
+    panelEls.forEach((el, i) => {
+      const off = x + i * W;                       // 0 when this panel is centred
+      if (Math.abs(off) > W * 1.2) return;
+      if (bgs[i]) bgs[i].style.transform = `translate3d(${-off * 0.35}px,0,0) scale(1.06)`;
+      if (texts[i]) texts[i].style.transform = `translate3d(${off * 0.10 + v * 0.5}px,0,0) skewX(${skew}deg)`;
+      if (sides[i]) sides[i].style.transform = `translate3d(${off * 0.22 + v * 0.9}px,0,0) skewX(${skew * 0.6}deg)`;
+    });
+    raf = (Math.abs(target - x) > 0.3 || Math.abs(v) > 0.3) ? requestAnimationFrame(step) : 0;
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+
+  // snap to a chapter when scrolling stops: a small push in either direction moves one chapter
+  let idle = 0, anchor = 0, snapping = false;
+  function snap() {
+    const rect = journey.getBoundingClientRect();
+    const total = journey.offsetHeight - innerHeight;
+    if (rect.top > 0 || rect.bottom < innerHeight) return;
+    const seg = total / (n - 1);
+    const pos = -rect.top / seg;                  // fractional chapter
+    const d = pos - anchor;
+    let idx = anchor;
+    if (Math.abs(d) > 0.12) idx = anchor + Math.sign(d) * Math.max(1, Math.round(Math.abs(d)));
+    idx = Math.max(0, Math.min(n - 1, idx));
+    anchor = idx;
+    const to = window.scrollY + rect.top + idx * seg;
+    if (Math.abs(to - window.scrollY) > 4) { snapping = true; window.scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' }); }
+  }
+  function syncAnchor() {
+    const total = journey.offsetHeight - innerHeight;
+    anchor = Math.round(clamp(-journey.getBoundingClientRect().top / total) * (n - 1));
+  }
+  addEventListener('scroll', () => {
+    kick(); clearTimeout(idle);
+    const r = journey.getBoundingClientRect();
+    if (r.top > 0 || r.bottom < innerHeight) { syncAnchor(); return; }   // outside: keep anchor at the edge chapter
+    idle = setTimeout(() => { if (snapping) { snapping = false; syncAnchor(); return; } snap(); }, 140);
+  }, { passive: true });
+  addEventListener('resize', () => { x = target = -progress() * (n - 1) * innerWidth; kick(); });
+  x = target = -progress() * (n - 1) * innerWidth;
+  kick();
 
   /* ---------- videos play only when visible ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
