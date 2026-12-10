@@ -250,10 +250,50 @@
   const back = t => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
   let geo = null;
 
+  // works keep their place on the two axes but are nudged apart so no card or label covers another
+  dots.forEach(d => { d.dataset.x0 = d.style.getPropertyValue('--x'); d.dataset.y0 = d.style.getPropertyValue('--y'); });
+  function declutter() {
+    const W = plot.clientWidth, H = plot.clientHeight;
+    if (!W || !H) return;
+    const wide = innerWidth > 820;
+    let size = Math.round(Math.max(42, Math.min(62, H * 0.1)));
+    const top = Math.min(34, H * 0.06), bot = H * 0.82;
+    // greedy: each work takes the free spot nearest to its true coordinates (spiral search);
+    // if the plot is too small for every card, cards and labels shrink one step and it tries again
+    for (let tries = 0; tries < 8; tries++) {
+      if (wide) { plot.style.setProperty('--s', size + 'px'); plot.classList.toggle('tight', tries > 1); }
+      const B = dots.map(d => {
+        const l = d.querySelector('.lbl'), q = d.querySelector('.sq').offsetWidth;
+        return { w: Math.max(q, l.offsetWidth) + 8, up: q / 2 + 3, dn: q / 2 + (l.offsetHeight ? 5 + l.offsetHeight : 0) + 3, x: +d.dataset.x0 * W, y: (1 - +d.dataset.y0) * H };
+      });
+      const placed = [];
+      let fit = true;
+      const hit = (c, x, y) => placed.some(o => Math.abs(o.x - x) < (o.w + c.w) / 2 && Math.min(o.y + o.dn, y + c.dn) > Math.max(o.y - o.up, y - c.up));
+      B.forEach(c => {
+        const x0 = c.x, y0 = c.y;
+        let best = null;
+        for (let r = 0; r < Math.max(W, H) && !best; r += 6) {
+          const n = r ? Math.ceil(2 * Math.PI * r / 6) : 1;
+          for (let k = 0; k < n; k++) {
+            const t = k / n * 2 * Math.PI, x = x0 + r * Math.cos(t), y = y0 + r * Math.sin(t) * 0.8;
+            if (x < c.w / 2 || x > W - c.w / 2 || y < top + c.up || y > bot - c.dn) continue;
+            if (!hit(c, x, y)) { best = [x, y]; break; }
+          }
+        }
+        if (best) { c.x = best[0]; c.y = best[1]; } else fit = false;
+        placed.push(c);
+      });
+      B.forEach((b, i) => { dots[i].style.setProperty('--x', (b.x / W).toFixed(4)); dots[i].style.setProperty('--y', (1 - b.y / H).toFixed(4)); });
+      if (fit || !wide) break;
+      size = Math.max(36, size - 5);
+    }
+  }
+
   function measure() {
     const saved = plot.style.transform;
     plot.style.transform = '';
     [wC, wA, wX, ...dots].forEach(el => el.style.transform = '');
+    declutter();
     const sr = stage.getBoundingClientRect(), pr = plot.getBoundingClientRect();
     plot.style.setProperty('--pw', pr.width + 'px');
     plot.style.setProperty('--ph', pr.height + 'px');
@@ -294,7 +334,7 @@
     grid.style.opacity = ease(seg(p, 0.3, 0.4));
     // 3. works fly in with a spring
     dots.forEach((d, i) => {
-      const t = seg(p, 0.44 + i * 0.018, 0.52 + i * 0.018);
+      const t = seg(p, 0.44 + i * 0.007, 0.52 + i * 0.007);
       const e = back(t), g = geo.dots[i];
       d.style.opacity = clamp(t * 3);
       d.style.transform = `translate(-50%,-50%) translate(${g.ox * (1 - e)}px,${g.oy * (1 - e)}px) scale(${0.25 + 0.75 * e}) rotate(${(1 - e) * -18}deg)`;
@@ -332,10 +372,12 @@
   const gl = { c: 0, b: 0.345, p: 0.69 }, GW = 0.31;
   const layoutGroups = () => {
     const narrow = innerWidth <= 820;
+    // three columns per block on desktop (up to 12 works), two on phones; rows stay clear of the block header
     Object.entries(groups).forEach(([g, list]) => list.forEach((d, i) => {
-      const col = i % 2, row = Math.floor(i / 2);
-      d.style.setProperty('--gx', narrow ? gl[g] + GW / 2 : gl[g] + GW * (0.27 + col * 0.46));
-      d.style.setProperty('--gy', narrow ? 0.24 + i * 0.19 : 0.36 + row * 0.36);
+      const cols = narrow ? 2 : 3, col = i % cols, row = Math.floor(i / cols);
+      const rows = Math.ceil(list.length / cols);
+      d.style.setProperty('--gx', gl[g] + GW * (narrow ? 0.28 + col * 0.44 : 0.18 + col * 0.32));
+      d.style.setProperty('--gy', narrow ? 0.2 + row * Math.min(0.13, 0.74 / Math.max(rows - 1, 1)) : 0.235 + row * Math.min(0.215, 0.645 / Math.max(rows - 1, 1)));
     }));
   };
   layoutGroups();
@@ -563,7 +605,7 @@
   const CH = [
     ['#intro', 'Hi', 'Sydney · for Now We Collide'],
     ['#journey', 'Journey', 'Parsons → Alibaba → ByteDance → creator → UTS'],
-    ['#cxai', 'Content × AI', 'Twelve works on two axes'],
+    ['#cxai', 'Content × AI', '32 real works on two axes'],
     ['#studio', '01 Studio', 'Three accounts, one AI pipeline'],
     ['#products', '02 Products', 'Hey Atu · Han Studio'],
     ['#practice', '03 Practice', 'Products, music, stories, tools'],
