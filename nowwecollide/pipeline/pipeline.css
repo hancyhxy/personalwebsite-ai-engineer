@@ -127,3 +127,21 @@ body[data-lang=zh] .vnote{display:none}
 @media(max-width:900px){.phones.ph4{grid-template-columns:repeat(2,1fr)}}
 .rframes.one{display:block;position:relative;max-width:300px}
 .rf-tag{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:999px;background:#000b;color:#e5e7eb;font:500 10.5px ui-monospace,Menlo,monospace}
+
+/* r5: browser-window picker, films row, merged step */
+.pmock.pmw{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:start}
+.bwin{border:1px solid #ffffff2e;border-radius:12px;overflow:hidden;background:#0b0a1a;box-shadow:0 30px 70px -30px #000}
+.bw-top{display:flex;align-items:flex-end;gap:14px;background:#1d1b30;padding:9px 12px 0}
+.bw-dots{display:flex;gap:7px;padding-bottom:11px}.bw-dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bw-dots i:nth-child(2){background:#febc2e}.bw-dots i:nth-child(3){background:#28c840}
+.bw-tabs{display:flex;gap:2px;min-width:0}.bw-tabs button{font:500 12.5px inherit;font-family:inherit;color:#aab;background:transparent;border:0;border-radius:9px 9px 0 0;padding:8px 16px;cursor:pointer;white-space:nowrap}
+.bw-tabs button.on{background:#2a2840;color:#fff}
+.bw-url{background:#2a2840;padding:7px 12px 9px;display:flex;gap:12px;align-items:center;font-size:12px;color:#aab}.bw-url b{flex:1;font-weight:400;background:#14122a;border-radius:7px;padding:5px 12px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px}.bw-url i{font-style:normal;color:#fff}
+.bw-body{height:560px;overflow-y:auto;padding:16px 18px 24px}
+.bwin .pgrid{grid-template-columns:repeat(6,1fr)}
+.bwin .pbar{position:static;margin:0;border-top:1px solid #ffffff22}
+.sub3{font:700 22px/1.2 'Space Grotesk',sans-serif;margin:0 0 6px}
+.pstep.cont{padding-top:0}
+.filmshead{margin:70px 0 18px}.filmshead p{color:#aab;max-width:640px;margin:0}
+.phrow.films{display:flex;gap:18px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}.phrow.films .phfig{flex:0 0 200px;scroll-snap-align:start}
+@media(max-width:800px){.pmock.pmw{grid-template-columns:1fr;justify-items:stretch}.bwin .pgrid{grid-template-columns:repeat(3,1fr)}.bw-body{height:520px}.bw-tabs button{padding:8px 10px;font-size:11.5px}}
+.tl{grid-template-columns:repeat(5,1fr)}.tl-line{left:10%;right:10%}

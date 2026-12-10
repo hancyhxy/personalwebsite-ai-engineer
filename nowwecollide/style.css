@@ -554,7 +554,7 @@ ul.points li{border-left:3px solid var(--red);padding:4px 0 4px 14px;color:#e5e7
 .pipe-hero{position:relative;padding:28px 28px 26px;border:1.5px solid #4ae0f955;border-radius:10px;background:linear-gradient(160deg,#4ae0f912,#12112a 55%)}
 .ph-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
 .ph-k{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
-.ph-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;position:relative;z-index:1}
+.ph-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative;z-index:1}
 .ph-steps li{display:flex;flex-direction:column;gap:8px}
 .ph-steps span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);border:2px solid #ffffff44;font:600 13px ui-monospace,Menlo,monospace;transition:background .4s,border-color .4s,transform .4s cubic-bezier(.2,1.8,.4,1),box-shadow .4s}
 .ph-steps b{font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;transition:color .4s}
@@ -564,8 +564,8 @@ ul.points li{border-left:3px solid var(--red);padding:4px 0 4px 14px;color:#e5e7
 .ph-steps li:not(.lit) b{color:#ffffffb0}
 .pipe-hero.done .ph-steps span{background:var(--cyan);border-color:var(--cyan);color:var(--ink);box-shadow:none;transform:none}
 .ph-steps::before,.ph-steps::after{content:"";position:absolute;left:22px;top:21px;height:2px;z-index:-1}
-.ph-steps::before{right:calc((100% - 70px) / 6 - 22px);background:#ffffff1a}
-.ph-steps::after{width:calc(var(--k,0) * (100% - (100% - 70px) / 6));background:linear-gradient(90deg,var(--red),var(--cyan));transition:width .8s cubic-bezier(.6,0,.2,1)}
+.ph-steps::before{right:calc((100% - 56px) / 5 - 22px);background:#ffffff1a}
+.ph-steps::after{width:calc(var(--k,0) * (100% - (100% - 56px) / 5));background:linear-gradient(90deg,var(--red),var(--cyan));transition:width .8s cubic-bezier(.6,0,.2,1)}
 .ph-more{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid #ffffff14}
 .details{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--cyan);background:#4ae0f914;color:#fff;font:600 13px "Space Grotesk",sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .details i{font-style:normal;transition:transform .25s}
