@@ -1,4 +1,5 @@
 (() => {
+  if (new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = ms => new Promise(r => setTimeout(r, ms));
   // reveal

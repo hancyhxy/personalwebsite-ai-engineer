@@ -193,9 +193,8 @@
   const grid = plot.querySelector('.gl'), axes = [...plot.querySelectorAll('.ax')];
   const trend = $('#trend'), trendLbl = $('#trendlbl');
   const dots = [...plot.querySelectorAll('.dot')];
-  const regions = [...plot.querySelectorAll('.rg')];
   const quads = [...plot.querySelectorAll('.q')];
-  const clusterBtn = $('#clusterBtn'), clusterPop = $('#clusterPop');
+  const tools = $('#cxtools');
   [...axes, trend].forEach(el => el.setAttribute('pathLength', '1'));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
   const ease = t => 1 - Math.pow(1 - t, 3);
@@ -257,7 +256,7 @@
     quads.forEach((q, i) => q.style.opacity = ease(seg(p, 0.6 + i * 0.012, 0.68 + i * 0.012)));
     trend.style.strokeDashoffset = 1 - inOut(seg(p, 0.66, 0.78));
     trendLbl.style.opacity = ease(seg(p, 0.74, 0.8));
-    clusterBtn.classList.toggle('show', p > 0.62);
+    tools.classList.toggle('show', p > 0.62);
   }
   let chartRaf = 0;
   addEventListener('scroll', () => { if (!chartRaf) chartRaf = requestAnimationFrame(() => { chartRaf = 0; renderChart(); }); }, { passive: true });
@@ -278,25 +277,37 @@
     d.addEventListener('mouseleave', () => { plot.classList.remove('hovering'); readout.classList.remove('on'); });
   });
 
-  // click to cluster: frames draw around the three blocks and a panel names them
-  function setCluster(on) {
-    plot.classList.toggle('clustered', on);
-    clusterPop.hidden = !on;
-    clusterBtn.textContent = on ? '✕ Clear' : '✦ Cluster my work';
+  // Map ↔ Cluster view and block focus, both persistent on the chart
+  const groups = { c: [], b: [], p: [] };
+  dots.forEach(d => groups[d.dataset.blk].push(d));
+  const gl = { c: 0, b: 0.345, p: 0.69 }, GW = 0.31;
+  const layoutGroups = () => {
+    const narrow = innerWidth <= 820;
+    Object.entries(groups).forEach(([g, list]) => list.forEach((d, i) => {
+      const col = i % 2, row = Math.floor(i / 2);
+      d.style.setProperty('--gx', narrow ? gl[g] + GW / 2 : gl[g] + GW * (0.27 + col * 0.46));
+      d.style.setProperty('--gy', narrow ? 0.24 + i * 0.19 : 0.36 + row * 0.36);
+    }));
+  };
+  layoutGroups();
+  addEventListener('resize', layoutGroups);
+  const viewBtns = [...tools.querySelectorAll('[data-view]')], chipBtns = [...tools.querySelectorAll('[data-g]')];
+  const grps = [...plot.querySelectorAll('.grp')];
+  let focusG = 'all';
+  function setView(v) {
+    plot.classList.toggle('org', v === 'org');
+    viewBtns.forEach(b => b.classList.toggle('on', b.dataset.view === v));
   }
-  clusterBtn.addEventListener('click', () => setCluster(!plot.classList.contains('clustered')));
-  clusterPop.querySelector('.cp-x').addEventListener('click', () => setCluster(false));
-  clusterPop.querySelectorAll('.cp-row').forEach((row, i) => {
-    const blk = ['c', 'b', 'p'][i];
-    row.addEventListener('mouseenter', () => { plot.classList.add('rg-hover'); dots.forEach(d => d.classList.toggle('hl', d.dataset.blk === blk)); });
-    row.addEventListener('mouseleave', () => plot.classList.remove('rg-hover'));
-  });
-  const blkOf = { 'rg-c': 'c', 'rg-b': 'b', 'rg-s': 'p' };
-  regions.forEach(r => {
-    const blk = blkOf[[...r.classList].find(c => blkOf[c])];
-    r.addEventListener('mouseenter', () => { plot.classList.add('rg-hover'); dots.forEach(d => d.classList.toggle('hl', d.dataset.blk === blk)); });
-    r.addEventListener('mouseleave', () => plot.classList.remove('rg-hover'));
-  });
+  function setFocus(g) {
+    focusG = g;
+    chipBtns.forEach(b => b.classList.toggle('on', b.dataset.g === g));
+    plot.classList.toggle('focusing', g !== 'all');
+    dots.forEach(d => d.classList.toggle('hl', d.dataset.blk === g));
+    grps.forEach(el => el.classList.toggle('hl', el.dataset.g === g));
+  }
+  viewBtns.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+  chipBtns.forEach(b => b.addEventListener('click', () => setFocus(b.dataset.g === focusG ? 'all' : b.dataset.g)));
+  grps.forEach(el => el.addEventListener('click', e => { if (e.target.closest('a')) return; setFocus(el.dataset.g === focusG ? 'all' : el.dataset.g); }));
 
   /* ---------- reveal-on-scroll, counters, pipeline rail ---------- */
   document.querySelectorAll('.tiles .tile').forEach((t, i) => t.style.transitionDelay = (i * 0.025) + 's');
@@ -332,6 +343,58 @@
     if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
   }), { threshold: 0.3 });
   document.querySelectorAll('video').forEach(v => vio.observe(v));
+
+  /* ---------- details drawer: slides in from the right, × closes ---------- */
+  const drawer = $('#drawer'), dwBody = $('#dwBody'), dwTitle = $('#dwTitle');
+  let lastBtn = null;
+  function openDrawer(btn) {
+    lastBtn = btn;
+    const src = btn.dataset.drawer;
+    dwTitle.textContent = btn.dataset.title || '';
+    dwBody.innerHTML = '';
+    if (src.startsWith('#')) {
+      dwBody.appendChild($(src).content.cloneNode(true));
+      dwBody.classList.remove('frame');
+      dwBody.querySelectorAll('video').forEach(v => vio.observe(v));
+    } else {
+      const local = !/^https?:/.test(src) && !src.startsWith('/');
+      const url = local ? src + (src.includes('?') ? '&' : '?') + 'embed=1' : src;
+      dwBody.classList.add('frame');
+      dwBody.innerHTML = `<iframe src="${url}" title="${btn.dataset.title || ''}"></iframe>`;
+      // same-origin pages: hide their own close / back links so the drawer × is the only exit
+      dwBody.querySelector('iframe').addEventListener('load', e => {
+        try { const d = e.target.contentDocument; const st = d.createElement('style'); st.textContent = '.scc-detail-close,.sub-bar{display:none!important}'; d.head.appendChild(st); } catch (err) {}
+      });
+    }
+    drawer.hidden = false;
+    document.documentElement.classList.add('dw-lock');
+    requestAnimationFrame(() => requestAnimationFrame(() => drawer.classList.add('open')));
+    drawer.querySelector('.dw-x').focus({ preventScroll: true });
+  }
+  function closeDrawer() {
+    if (drawer.hidden) return;
+    drawer.classList.remove('open');
+    document.documentElement.classList.remove('dw-lock');
+    setTimeout(() => { drawer.hidden = true; dwBody.innerHTML = ''; }, reduce ? 0 : 450);
+    lastBtn && lastBtn.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('[data-drawer]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openDrawer(b); }));
+  drawer.querySelector('.dw-x').addEventListener('click', closeDrawer);
+  drawer.querySelector('.dw-scrim').addEventListener('click', closeDrawer);
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+  /* ---------- pipeline hero: steps light up one by one, on a loop ---------- */
+  const ph = $('#pipehero');
+  if (ph) {
+    const lis = [...ph.querySelectorAll('.ph-steps li')];
+    let k = -1, timer = 0;
+    const tick = () => { k = (k + 1) % (lis.length + 2); lis.forEach((li, i) => li.classList.toggle('lit', i <= k && k < lis.length)); ph.style.setProperty('--k', Math.min(k, lis.length - 1) / (lis.length - 1)); ph.classList.toggle('done', k >= lis.length); };
+    new IntersectionObserver(es => es.forEach(e => {
+      clearInterval(timer);
+      if (e.isIntersecting && !reduce) { tick(); timer = setInterval(tick, 900); }
+      else if (reduce) { lis.forEach(li => li.classList.add('lit')); ph.style.setProperty('--k', 1); }
+    }), { threshold: 0.35 }).observe(ph);
+  }
 
   /* ---------- Vimeo modal ---------- */
   const modal = $('#modal'), frame = $('#mframe');

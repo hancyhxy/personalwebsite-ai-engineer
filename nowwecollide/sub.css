@@ -85,3 +85,9 @@ body.sub{background:var(--ink);color:#fff;font-family:"Space Grotesk",system-ui,
 .pos-card b{display:block;font-size:20px;line-height:1.4;font-weight:500}
 .pos-card em{display:block;margin-top:12px;color:#9ca3af;font-style:normal;font-size:14px}
 body.sub .cases .case{opacity:1}
+
+/* embedded inside the main page's details drawer */
+body.embed .sub-bar,body.embed .cta{display:none}
+body.embed .sub-hero{padding-top:40px}
+body.embed .tl-stage{height:calc(100vh - 40px)}
+body.embed .tl-stage.up{height:150px}

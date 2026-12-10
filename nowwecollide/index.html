@@ -113,12 +113,12 @@
           <div class="p-text">
             <div class="p-logos"><img class="sq" src="media/logos/uts.svg" alt="University of Technology Sydney"></div>
             <h2>At UTS, while AI <span class="hand">exploded</span></h2>
-            <p>I started using AI in everything I make: in my content studio, in our own AI product, and in a lot of practice projects.</p>
+            <p>I started using AI in everything I make: in my content studio, in our own AI products, and in a lot of practice projects.</p>
           </div>
           <div class="threads three">
-            <a href="#studio"><b>Run content like a studio</b><small>3 accounts · real numbers</small></a>
-            <a href="heyatu/"><b>Hey Atu</b><small>our AI product</small></a>
-            <a href="#practice"><b>AI practice</b><small>products, sites, coursework</small></a>
+            <a href="#studio"><b>Run content like a studio</b><small>3 accounts · one AI pipeline</small></a>
+            <a href="#products"><b>AI products</b><small>Hey Atu and more</small></a>
+            <a href="#practice"><b>AI practice</b><small>sites, templates, coursework</small></a>
           </div>
         </div>
         </div>
@@ -131,7 +131,7 @@
 <!-- ============ 03 AI PORTFOLIO (Now We Collide style) ============ -->
 <main id="ai" class="nwc">
 
-  <!-- ===== Content × AI chart (cluster on click) ===== -->
+  <!-- ===== Content × AI chart: map ↔ cluster, switch blocks on the chart ===== -->
   <section id="cxai">
     <div class="cx-stage" id="stage">
       <div class="cx-title" id="cxtitle">
@@ -139,7 +139,10 @@
         <span class="x" id="wX">×</span>
         <span class="w" id="wA"><b>AI</b><i>practice</i></span>
       </div>
-      <button class="cluster-btn" id="clusterBtn" type="button">✦ Cluster my work</button>
+      <div class="cx-tools" id="cxtools">
+        <div class="seg" role="group" aria-label="Chart view"><button type="button" data-view="map" class="on">Map</button><button type="button" data-view="org">✦ Cluster</button></div>
+        <div class="chips" role="group" aria-label="Focus a block"><button type="button" data-g="all" class="on">All</button><button type="button" data-g="c"><em>01</em> Studio</button><button type="button" data-g="b"><em>02</em> AI products</button><button type="button" data-g="p"><em>03</em> AI practice</button></div>
+      </div>
       <div class="plot" id="plot">
         <svg class="grid" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
           <g class="gl"><line x1="250" y1="0" x2="250" y2="1000"/><line x1="0" y1="250" x2="1000" y2="250"/><line x1="500" y1="0" x2="500" y2="1000"/><line x1="0" y1="500" x2="1000" y2="500"/><line x1="750" y1="0" x2="750" y2="1000"/><line x1="0" y1="750" x2="1000" y2="750"/></g>
@@ -151,83 +154,101 @@
         <div class="q q2"><b>Stories</b> run by agents</div>
         <div class="q q3"><b>Things</b> made with AI tools</div>
         <div class="q q4"><b>Products</b> that are agents</div>
-        <a class="rg rg-c" href="#studio" style="--l:.17;--r:.86;--t:.04;--b:.42"><span><em>01</em> Run content like a studio</span></a>
-        <a class="rg rg-b" href="heyatu/" style="--l:.62;--r:.995;--t:.45;--b:.9"><span><em>02</em> Hey Atu, our AI product</span></a>
-        <a class="rg rg-s" href="#practice" style="--l:.005;--r:.44;--t:.5;--b:.995"><span><em>03</em> AI practice</span></a>
+        <div class="grp" data-g="c" style="--gl:0"><em>01</em><b>Run content like a studio</b><span>Three accounts, one AI pipeline.</span><a href="#studio">Open section ↓</a></div>
+        <div class="grp" data-g="b" style="--gl:.345"><em>02</em><b>AI products</b><span>Hey Atu, plus products built to ship.</span><a href="#products">Open section ↓</a></div>
+        <div class="grp" data-g="p" style="--gl:.69"><em>03</em><b>AI practice</b><span>Narrative sites, templates, coursework.</span><a href="#practice">Open section ↓</a></div>
         <div class="ax-lbl ax-y-lbl" id="tC"><b>Content</b> narrative <em>make a thing → tell a story</em></div>
         <div class="ax-lbl ax-x-lbl" id="tA"><b>AI</b> practice <em>tool · 2026 H1 → agent · 2026 H2</em></div>
         <div class="trend-lbl" id="trendlbl">my practice, 2025 → now</div>
         <div class="readout" id="readout"></div>
-        <a class="dot" id="d-techfest" data-blk="p" style="--x:0.12;--y:0.24" href="#practice"><span class="sq" style="background-image:url('/gallery/tech-fest-ai-showcase/public/cover.jpg');background-position:center"></span><span class="lbl"><b>Tech Fest installation</b><small>Web + Flask + ESP32 screens</small></span></a>
-        <a class="dot" id="d-assistant" data-blk="p" style="--x:0.3;--y:0.4" href="#practice"><span class="sq" style="background-image:url('/gallery/portfolio-ai-assistant/public/cover.png');background-position:left center"></span><span class="lbl"><b>Portfolio AI assistant</b><small>Claude Code ↔ Figma MCP, in a day</small></span></a>
-        <a class="dot" id="d-drum" data-blk="p" style="--x:0.29;--y:0.11" href="#practice"><span class="sq" style="background-image:url('/gallery/interactive-virtual-drum-kit/public/cover.png');background-position:center"></span><span class="lbl"><b>Webcam drum kit</b><small>Hand tracking + audio-reactive visuals</small></span></a>
-        <a class="dot" id="d-revive" data-blk="c" style="--x:0.28;--y:0.84" href="#studio"><span class="sq" style="background-image:url('media/studio/revive.jpg');background-position:center 30%"></span><span class="lbl"><b>RéVive brand film</b><small>Fitness & Lifestyle account</small></span></a>
-        <a class="dot" id="d-swisse" data-blk="c" style="--x:0.44;--y:0.88" href="#studio"><span class="sq" style="background-image:url('media/studio/swisse.jpg');background-position:center 30%"></span><span class="lbl"><b>Swisse brand film</b><small>Fitness & Lifestyle account</small></span></a>
-        <a class="dot" id="d-wework" data-blk="c" style="--x:0.6;--y:0.84" href="#studio"><span class="sq" style="background-image:url('media/studio/wework.jpg');background-position:center 30%"></span><span class="lbl"><b>WeWork Diary</b><small>Fashion account · cut with AI</small></span></a>
-        <a class="dot" id="d-remake" data-blk="c" style="--x:0.76;--y:0.74" href="#studio"><span class="sq" style="background-image:url('media/remake-ep02.jpg');background-position:center 85%"></span><span class="lbl"><b>Aesthetic Remaking</b><small>Weekly series on Douyin</small></span></a>
-        <a class="dot" id="d-market" data-blk="b" style="--x:0.74;--y:0.34" href="heyatu/"><span class="sq" style="background-image:url('https://heyatu.com/market/media/x-2122943582156034441/market-share.jpg');background-position:center"></span><span class="lbl"><b>Hey Atu Market</b><small>Curated AI-built work</small></span></a>
-        <a class="dot" id="d-films" data-blk="b" style="--x:0.9;--y:0.52" href="heyatu/"><span class="sq" style="background-image:url('media/films/heyatu-promo.jpg');background-position:center"></span><span class="lbl"><b>Hey Atu films</b><small>Official promo + app tour</small></span></a>
-        <a class="dot" id="d-heyatu" data-blk="b" style="--x:0.9;--y:0.2" href="heyatu/"><span class="sq" style="background-image:url('media/atu-overview.jpg');background-position:center"></span><span class="lbl"><b>Hey Atu</b><small>A personal agent on your own Mac</small></span></a>
-      </div>
-      <div class="cluster-pop" id="clusterPop" hidden>
-        <button class="cp-x" type="button" aria-label="Close">×</button>
-        <span class="cp-k">Three blocks, one logic</span>
-        <a href="#studio" class="cp-row c"><em>01</em><b>Run content like a studio</b><span>Three accounts, real numbers, brand films, a weekly AI series.</span></a>
-        <a href="heyatu/" class="cp-row b"><em>02</em><b>Hey Atu, our AI product</b><span>The agent I design and prototype, its Market and its films.</span></a>
-        <a href="#practice" class="cp-row s"><em>03</em><b>AI practice</b><span>Hybrid products, narrative sites, templates, coursework.</span></a>
+        <a class="dot" data-blk="c" style="--x:0.28;--y:0.84" href="#studio"><span class="sq" style="background-image:url('media/studio/revive.jpg');background-position:center 30%"></span><span class="lbl"><b>RéVive brand film</b><small>Fitness & Lifestyle account</small></span></a>
+        <a class="dot" data-blk="c" style="--x:0.44;--y:0.88" href="#studio"><span class="sq" style="background-image:url('media/studio/swisse.jpg');background-position:center 30%"></span><span class="lbl"><b>Swisse brand film</b><small>Fitness & Lifestyle account</small></span></a>
+        <a class="dot" data-blk="c" style="--x:0.6;--y:0.84" href="#studio"><span class="sq" style="background-image:url('media/studio/wework.jpg');background-position:center 30%"></span><span class="lbl"><b>WeWork Diary</b><small>Fashion account · cut with AI</small></span></a>
+        <a class="dot" data-blk="c" style="--x:0.76;--y:0.74" href="#studio"><span class="sq" style="background-image:url('media/remake-ep02.jpg');background-position:center 85%"></span><span class="lbl"><b>Aesthetic Remaking</b><small>Weekly series on the AI account</small></span></a>
+        <a class="dot" data-blk="b" style="--x:0.9;--y:0.2" href="#products"><span class="sq" style="background-image:url('media/atu-overview.jpg');background-position:center"></span><span class="lbl"><b>Hey Atu</b><small>A personal agent on your own Mac</small></span></a>
+        <a class="dot" data-blk="b" style="--x:0.74;--y:0.34" href="#products"><span class="sq" style="background-image:url('https://heyatu.com/market/media/x-2122943582156034441/market-share.jpg');background-position:center"></span><span class="lbl"><b>Hey Atu Market</b><small>Curated AI-built work</small></span></a>
+        <a class="dot" data-blk="b" style="--x:0.9;--y:0.52" href="#products"><span class="sq" style="background-image:url('media/films/heyatu-promo.jpg');background-position:center"></span><span class="lbl"><b>Hey Atu films</b><small>Official promo + app tour</small></span></a>
+        <a class="dot" data-blk="b" style="--x:0.6;--y:0.5" href="#products"><span class="sq" style="background-image:url('/gallery/tech-fest-ai-showcase/public/cover.jpg');background-position:center"></span><span class="lbl"><b>Anonymous Connection</b><small>Web + ESP32 screens · UTS Tech Fest</small></span></a>
+        <a class="dot" data-blk="p" style="--x:0.12;--y:0.6" href="#practice"><span class="sq" style="background-image:url('media/practice/city-echo.jpg');background-position:center"></span><span class="lbl"><b>City Echo</b><small>Scrollytelling city soundscape</small></span></a>
+        <a class="dot" data-blk="p" style="--x:0.3;--y:0.4" href="#practice"><span class="sq" style="background-image:url('/gallery/portfolio-ai-assistant/public/cover.png');background-position:left center"></span><span class="lbl"><b>Portfolio AI assistant</b><small>Claude Code ↔ Figma MCP, in a day</small></span></a>
+        <a class="dot" data-blk="p" style="--x:0.2;--y:0.12" href="#practice"><span class="sq" style="background-image:url('/gallery/interactive-virtual-drum-kit/public/cover.png');background-position:center"></span><span class="lbl"><b>Webcam drum kit</b><small>Hand tracking + audio-reactive visuals</small></span></a>
       </div>
     </div>
   </section>
 
-  <!-- ===== Run Content Like a Studio ===== -->
+  <!-- ===== 01 Run Content Like a Studio ===== -->
   <section class="sec" id="studio"><div class="wrap">
-    <div class="sec-head rv"><span class="num">01</span><div><h2 class="display">Run content like a studio</h2><p>Three accounts on Xiaohongshu and Douyin. Numbers from our deal assistant, 18 Sep 2026.</p></div></div>
+    <div class="sec-head rv"><span class="num">01</span><div><h2 class="display">Run content like a studio</h2><p>A small content studio: three accounts on Xiaohongshu and Douyin, run on one AI pipeline. Every brand film and every series goes through the same six steps. Agents do the repetitive parts, and we do the taste, the acting and the final cut.</p></div></div>
+    <div class="pipe-hero rv" id="pipehero">
+      <div class="ph-top"><span class="ph-k">The AI pipeline</span><button type="button" class="details" data-drawer="pipeline/" data-title="01 · The pipeline">Details <i>→</i></button></div>
+      <ol class="ph-steps">
+        <li><span>01</span><b>Reference</b><small>Agent breaks any link into a frame-by-frame storyboard</small></li>
+        <li><span>02</span><b>Position</b><small>Pick the angle: who, which moment, what not to claim</small></li>
+        <li><span>03</span><b>Outline</b><small>Brief + references → outline the brand approves</small></li>
+        <li><span>04</span><b>Shoot</b><small>Every take planned; past frames become the shot guide</small></li>
+        <li><span>05</span><b>Edit</b><small>Semantic clip library → editable first cut on the beat</small></li>
+        <li><span>06</span><b>Publish &amp; data</b><small>Copy, covers, orders and daily metrics in one place</small></li>
+      </ol>
+      <div class="ph-more"><button type="button" class="details ghost" data-drawer="showcase/" data-title="01 · The pipeline in real videos">See it in real videos <i>→</i></button><button type="button" class="details ghost" data-drawer="brands/" data-title="01 · Brand jobs">Brand jobs <i>→</i></button></div>
+    </div>
+    <div class="sub-head rv"><h3>Running on three accounts</h3><p>Followers from our deal assistant, 6 Dec 2026 (Douyin 26 Sep). Other figures 18 Sep 2026.</p></div>
     <div class="board">
       <div class="acct rv">
-        <span class="a-tag">Fashion · since 2021</span><h3>小韩同学来报到</h3>
-        <div class="big"><strong class="count" data-to="253">0</strong><span>K followers<br>on Xiaohongshu</span></div>
+        <div class="a-id"><span class="av"><img src="media/avatars/fashion-xhs.jpg" alt=""></span><div><span class="a-tag">Fashion · since 2021</span><h3>小韩同学来报到</h3></div></div>
+        <div class="big"><strong class="count" data-to="252">0</strong><span>K followers<br>on Xiaohongshu</span></div>
         <ul class="kv"><li><b>1.07M</b>likes</li><li><b>1.56M</b>likes &amp; saves</li><li><b>33K</b>Douyin followers</li><li><b>1.09K</b>avg likes / post</li></ul>
         <p class="brands">Adidas · Uniqlo · Vans · Kangol · 20+ brands</p>
+        <button type="button" class="details sm" data-drawer="showcase/" data-title="Fashion · WeWork Diary">Details <i>→</i></button>
       </div>
       <div class="acct rv">
-        <span class="a-tag">Fitness &amp; Lifestyle · since 2023</span><h3>一个小韩 HanHan</h3>
-        <div class="big"><strong class="count" data-to="15">0</strong><span>K followers<br>Xiaohongshu + Douyin</span></div>
+        <div class="a-id"><span class="av"><img src="media/avatars/fitness-xhs.jpg" alt=""></span><div><span class="a-tag">Fitness &amp; Lifestyle · since 2023</span><h3>一个小韩 HanHan</h3></div></div>
+        <div class="big"><strong class="count" data-to="16">0</strong><span>K followers<br>Xiaohongshu + Douyin</span></div>
         <ul class="kv"><li><b>48.7K</b>total likes</li><li><b>970</b>avg likes / post</li><li><b>41.7K</b>likes &amp; saves on XHS</li><li><b>34</b>posts</li></ul>
         <p class="brands">RéVive · Swisse · unichi · QIUZHEN</p>
+        <button type="button" class="details sm" data-drawer="brands/" data-title="Fitness &amp; Lifestyle · brand jobs">Details <i>→</i></button>
       </div>
-      <div class="acct rv hot">
-        <span class="a-tag">AI · since Apr 2026</span><h3>iam小韩</h3>
+      <div class="acct rv">
+        <div class="a-id"><span class="av"><img src="media/avatars/ai-learning-douyin.jpg" alt=""></span><div><span class="a-tag">AI · since Apr 2026</span><h3>iam小韩</h3></div></div>
         <div class="big"><strong class="count" data-to="520">0</strong><span>K+ plays<br>on Douyin</span></div>
-        <ul class="kv"><li><b>14K</b>Douyin likes</li><li><b>1.35K</b>Douyin followers</li><li><b>3.2K</b>XHS likes &amp; saves</li><li><b>weekly</b>Aesthetic Remaking</li></ul>
-        <p class="brands">Aesthetic Remaking, weekly on Douyin</p>
+        <ul class="kv"><li><b>14K</b>Douyin likes</li><li><b>1.35K</b>Douyin followers</li><li><b>3.2K</b>XHS likes &amp; saves</li><li><b>weekly</b>series</li></ul>
+        <p class="brands">Aesthetic Remaking, a weekly series</p>
+        <button type="button" class="details sm" data-drawer="#tpl-remake" data-title="AI · Aesthetic Remaking">Details <i>→</i></button>
       </div>
-    </div>
-    <div class="sub-head rv"><h3>Aesthetic Remaking</h3><p>Our weekly series on Douyin: find work worth loving, rebuild it with one prompt.</p></div>
-    <div class="covers"><a class="rv" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep01.jpg" alt="Aesthetic Remaking EP01"><span>EP01 · 3D footage sorter</span></a><a class="rv" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep02.jpg" alt="Aesthetic Remaking EP02"><span>EP02 · Pixel trees</span></a><a class="rv" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep04.jpg" alt="Aesthetic Remaking EP04"><span>EP04 · Pixel night dive</span></a><a class="rv" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep05.jpg" alt="Aesthetic Remaking EP05"><span>EP05 · Shibuya × Sydney</span></a><a class="rv" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep06.jpg" alt="Aesthetic Remaking EP06"><span>EP06 · Store → runway</span></a></div>
-    <div class="sub-head rv"><h3>Go deeper</h3><p>Open one during the chat.</p></div>
-    <div class="deep">
-      <a class="dp rv" href="pipeline/"><span>01</span><b>The pipeline</b><p>Reference → position → outline → shoot → edit → publish. Try each step live, with copy-ready prompts.</p></a>
-      <a class="dp rv" href="showcase/"><span>02</span><b>Showcase</b><p>The pipeline inside real videos: WeWork Diary on the fashion account, RéVive and Swisse on fitness.</p></a>
-      <a class="dp rv" href="brands/"><span>03</span><b>Brand jobs</b><p>RéVive, Swisse and QIUZHEN: from a brief and three references to a film.</p></a>
-      <a class="dp rv" href="heyatu/"><span>04</span><b>Hey Atu films</b><p>The official promo and the full app tour of our own AI product.</p></a>
     </div>
   </div></section>
 
-  <!-- ===== AI Practice ===== -->
-  <section class="sec" id="practice"><div class="wrap">
-    <div class="sec-head rv"><span class="num">02</span><div><h2 class="display">AI practice</h2><p>What I build alongside the studio: hybrid products, narrative sites, templates and a lot of coursework.</p></div></div>
-    <div class="prs">
-      <article class="pr rv"><div class="pr-img" style="background-image:url('/gallery/tech-fest-ai-showcase/public/cover.jpg')"></div><div class="pr-body"><span class="pr-k">Hybrid product</span><h4>Anonymous Connection</h4><p>Phones, a projected wall and five ESP32 screens: one avatar across web and hardware. Exhibited at the UTS Tech Fest.</p><div class="pr-links"><a href="https://hancyhxy.github.io/anonymous-connection/" target="_blank" rel="noopener">Live ↗</a><a href="/project-scrollcarousel.html?project=16" target="_blank" rel="noopener">Case ↗</a><a href="https://github.com/hancyhxy/anonymous-connection" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
-      <article class="pr rv"><div class="pr-img" style="background-image:url('media/practice/city-echo.jpg')"></div><div class="pr-body"><span class="pr-k">AI narrative storytelling</span><h4>City Echo</h4><p>A scrollytelling site for a shared city soundscape. UTS Digital Experience Studio.</p><div class="pr-links"><a href="https://hancyhxy.github.io/city-echo/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/hancyhxy/city-echo" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
-      <article class="pr rv"><div class="pr-img" style="background-image:url('media/practice/linkaroo-contextfirst-presentation.jpg')"></div><div class="pr-body"><span class="pr-k">AI narrative storytelling</span><h4>Linkaroo: 0 → 1 in 2 weeks</h4><p>A scrollytelling presentation of an AI-assisted, spec-driven iOS build.</p><div class="pr-links"><a href="https://hancyhxy.github.io/linkaroo-contextfirst-presentation/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/hancyhxy/linkaroo" target="_blank" rel="noopener">App ↗</a></div></div></article>
-      <article class="pr rv"><div class="pr-img" style="background-image:url('media/practice/slides.jpg')"></div><div class="pr-body"><span class="pr-k">Templates</span><h4>Content + Style slides</h4><p>Write two Markdown files, get a presentation-ready HTML deck.</p><div class="pr-links"><a href="https://github.com/hancyhxy/content-style-slides" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
-      <article class="pr rv"><div class="pr-img" style="background-image:url('/gallery/portfolio-ai-assistant/public/cover.png')"></div><div class="pr-body"><span class="pr-k">Portfolio Assistant</span><h4>Claude Code ↔ Figma MCP</h4><p>The chat assistant on my portfolio, idea to working demo in a day.</p><div class="pr-links"><a href="/project-scrollcarousel.html?project=0" target="_blank" rel="noopener">Case ↗</a><a href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div></article>
+  <!-- ===== 02 AI products ===== -->
+  <section class="sec" id="products"><div class="wrap">
+    <div class="sec-head rv"><span class="num">02</span><div><h2 class="display">AI products</h2><p>Things built to be used, not just shown: our own agent product, plus products built end to end at UTS.</p></div></div>
+    <article class="atu rv">
+      <video data-loop src="media/atu-overview.mp4" poster="media/atu-overview.jpg" muted loop playsinline preload="none"></video>
+      <div class="atu-body"><span class="pr-k">Our AI product</span><h3>Hey Atu</h3><p>A personal agent that runs on your own Mac. I design and prototype it with a back-end engineer, run its Market, and make its films on the same content pipeline.</p>
+        <div class="pr-links"><button type="button" class="details sm" data-drawer="heyatu/" data-title="02 · Hey Atu films">Details <i>→</i></button><a href="https://heyatu.com" target="_blank" rel="noopener">heyatu.com ↗</a><a href="https://heyatu.com/market/" target="_blank" rel="noopener">Market ↗</a></div></div>
+    </article>
+    <div class="prs two">
+      <article class="pr rv"><div class="pr-img" style="background-image:url('/gallery/tech-fest-ai-showcase/public/cover.jpg')"></div><div class="pr-body"><span class="pr-k">Web + hardware · UTS Tech Fest</span><h4>Anonymous Connection</h4><p>Phones, a projected wall and five ESP32 screens: one avatar across web and hardware.</p><div class="pr-links"><button type="button" class="details sm" data-drawer="/project-scrollcarousel.html?project=16" data-title="02 · Anonymous Connection">Details <i>→</i></button><a href="https://hancyhxy.github.io/anonymous-connection/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/hancyhxy/anonymous-connection" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
+      <article class="pr rv"><div class="pr-img" style="background-image:url('media/practice/linkaroo-contextfirst-presentation.jpg')"></div><div class="pr-body"><span class="pr-k">iOS app · 0 → 1 in 2 weeks</span><h4>Linkaroo</h4><p>An AI-assisted, spec-driven iOS build, told as a scrollytelling presentation.</p><div class="pr-links"><button type="button" class="details sm" data-drawer="https://hancyhxy.github.io/linkaroo-contextfirst-presentation/" data-title="02 · Linkaroo">Details <i>→</i></button><a href="https://github.com/hancyhxy/linkaroo" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
     </div>
-    <div class="sub-head rv"><h3>On LinkedIn</h3><p>Short build notes, posted as I go.</p></div>
-    <div class="lps"><a class="lp rv" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener">HTML slides with AI ↗</a><a class="lp rv" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener">Three ways to write design.md ↗</a><a class="lp rv" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener">Claude Design, tested ↗</a><a class="lp rv" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener">Hardware with Claude's hands ↗</a><a class="lp rv" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener">How I built my AI personal website ↗</a></div>
-    <div class="sub-head rv"><h3>UTS work</h3><p>Coursework built with AI, most of it live.</p></div>
-    <div class="uts"><a class="ut rv" href="https://hancyhxy.github.io/ultrasound-cityecho/" target="_blank" rel="noopener"><span class="ut-img" style="background-image:url('media/practice/ultrasound-cityecho.jpg')"></span><b>Ultrasound City Echo</b><small>A city, by feeling: a sound map</small></a><div class="ut rv"><span class="ut-img code"><i>await initHydra({ detectAudio: true })</i><i>let speed = .95  // chill</i><i>slider(700, 400, 2600)</i><i>noise(3, .1).out()</i></span><b>Live-coded music</b><small>Strudel + Hydra · group assignment</small></div><a class="ut rv" href="https://hancyhxy.github.io/virtual_band/" target="_blank" rel="noopener"><span class="ut-img" style="background-image:url('/gallery/interactive-virtual-drum-kit/public/cover.png')"></span><b>Webcam drum kit</b><small>Hand tracking music instrument</small></a><a class="ut rv" href="https://hancyhxy.github.io/waywise-aid-demo/" target="_blank" rel="noopener"><span class="ut-img" style="background-image:url('media/practice/waywise-aid-demo.jpg')"></span><b>Waywise</b><small>Advanced Interaction Design demo</small></a><a class="ut rv" href="https://hancyhxy.github.io/jobbuddy-app/" target="_blank" rel="noopener"><span class="ut-img" style="background-image:url('media/practice/jobbuddy-app.jpg')"></span><b>JobBuddy</b><small>Event-triggered career community PWA</small></a><a class="ut rv" href="https://github.com/hancyhxy/ispent-a2" target="_blank" rel="noopener"><span class="ut-img" style="background-image:url('media/practice/ispent-a2-mock.jpg')"></span><b>iSpent</b><small>Goal-driven expense tracker, React + Express + MongoDB</small></a><a class="ut rv" href="https://hancyhxy.github.io/uts-datadriven-ValuePropositionAnalysis/" target="_blank" rel="noopener"><span class="ut-img" style="background-image:url('media/practice/uts-datadriven-ValuePropositionAnalysis.jpg')"></span><b>Bitcoin value proposition</b><small>Data-driven narrative analysis</small></a><a class="ut rv" href="https://hancyhxy.github.io/28watt-walkthrough/" target="_blank" rel="noopener"><span class="ut-img" style="background-image:url('media/practice/28watt-walkthrough.jpg')"></span><b>DRAWit walkthrough</b><small>From quote to approval, a service story</small></a></div>
-    <a class="more rv" href="https://github.com/hancyhxy?tab=repositories" target="_blank" rel="noopener"><b>27 public repos</b><span>Everything else lives on GitHub →</span></a>
+  </div></section>
+
+  <!-- ===== 03 AI Practice ===== -->
+  <section class="sec" id="practice"><div class="wrap">
+    <div class="sec-head rv"><span class="num">03</span><div><h2 class="display">AI practice</h2><p>What I build to learn: narrative sites, templates, tools and a lot of coursework.</p></div></div>
+    <div class="pcards">
+      <a class="pc rv" href="https://hancyhxy.github.io/city-echo/" target="_blank" rel="noopener"><span class="pc-img" style="background-image:url('media/practice/city-echo.jpg')"></span><span class="pr-k">AI narrative storytelling</span><b>City Echo</b><small>A scrollytelling site for a shared city soundscape.</small></a>
+      <a class="pc rv" href="https://github.com/hancyhxy/content-style-slides" target="_blank" rel="noopener"><span class="pc-img" style="background-image:url('media/practice/slides.jpg')"></span><span class="pr-k">Templates</span><b>Content + Style slides</b><small>Two Markdown files in, an HTML deck out.</small></a>
+      <a class="pc rv" href="/project-scrollcarousel.html?project=0" target="_blank" rel="noopener"><span class="pc-img" style="background-image:url('/gallery/portfolio-ai-assistant/public/cover.png')"></span><span class="pr-k">Portfolio assistant</span><b>Claude Code ↔ Figma MCP</b><small>The chat assistant on my portfolio, built in a day.</small></a>
+    </div>
+    <div class="row-more rv"><button type="button" class="details" data-drawer="#tpl-practice" data-title="03 · AI practice">Details: UTS work &amp; build notes <i>→</i></button><a class="gh" href="https://github.com/hancyhxy?tab=repositories" target="_blank" rel="noopener"><b>27 public repos</b> on GitHub →</a></div>
+  </div></section>
+
+  <!-- ===== 04 Before AI ===== -->
+  <section class="sec" id="earlier"><div class="wrap">
+    <div class="sec-head rv"><span class="num">04</span><div><h2 class="display">Before Sydney</h2><p>UX design at Alibaba and ByteDance, for anyone who wants the earlier work.</p></div></div>
+    <div class="prs two">
+      <article class="pr rv"><div class="pr-img" style="background-image:url('/work/img/ali-overview.webp')"></div><div class="pr-body"><span class="pr-k">Alibaba · Taobao · 2020 – 2022</span><h4>Merchant chatbot</h4><p>A chatbot that solves the problem, not just answers it: 200K questions a day, 80%+ solved without a human.</p><div class="pr-links"><button type="button" class="details sm" data-drawer="/work/#alibaba" data-title="04 · Alibaba">Details <i>→</i></button></div></div></article>
+      <article class="pr rv"><div class="pr-img" style="background-image:url('/work/img/bd-orderfirst.webp')"></div><div class="pr-body"><span class="pr-k">ByteDance · Douyin · 2022 – 2023</span><h4>Order First, Then Delivery</h4><p>The business side of a new delivery model: buy from a video, schedule delivery later.</p><div class="pr-links"><button type="button" class="details sm" data-drawer="/work/#bytedance" data-title="04 · ByteDance">Details <i>→</i></button></div></div></article>
+    </div>
   </div></section>
 
   <section class="cta"><div class="wrap">
@@ -241,6 +262,34 @@
 <div id="modal" hidden>
   <div class="m-box"><button type="button" class="m-close" aria-label="Close">×</button><div class="m-frame" id="mframe"></div></div>
 </div>
+
+<!-- side drawer: details slide in from the right -->
+<div id="drawer" hidden>
+  <div class="dw-scrim"></div>
+  <aside class="dw-panel" role="dialog" aria-modal="true" aria-labelledby="dwTitle">
+    <header class="dw-head"><span id="dwTitle"></span><button type="button" class="dw-x" aria-label="Close">×</button></header>
+    <div class="dw-body" id="dwBody"></div>
+  </aside>
+</div>
+
+<template id="tpl-remake">
+  <div class="dw-in">
+    <span class="pr-k">iam小韩 · weekly</span><h2 class="display">Aesthetic Remaking</h2>
+    <p>Each week we find a piece of work worth loving, then rebuild it with an agent and one prompt. The episode shows the original, the prompt and the remake.</p>
+    <div class="covers"><a data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep01.jpg" alt="Aesthetic Remaking EP01"><span>EP01 · 3D footage sorter</span></a><a data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep02.jpg" alt="Aesthetic Remaking EP02"><span>EP02 · Pixel trees</span></a><a data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep04.jpg" alt="Aesthetic Remaking EP04"><span>EP04 · Pixel night dive</span></a><a data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep05.jpg" alt="Aesthetic Remaking EP05"><span>EP05 · Shibuya × Sydney</span></a><a data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener"><img src="media/remake-ep06.jpg" alt="Aesthetic Remaking EP06"><span>EP06 · Store → runway</span></a></div>
+  </div>
+</template>
+
+<template id="tpl-practice">
+  <div class="dw-in">
+    <span class="pr-k">03 · AI practice</span><h2 class="display">UTS work</h2>
+    <p>Coursework built with AI, most of it live.</p>
+    <div class="uts"><a class="ut" href="https://hancyhxy.github.io/ultrasound-cityecho/" target="_blank" rel="noopener"><span class="ut-img" style="background-image:url('media/practice/ultrasound-cityecho.jpg')"></span><b>Ultrasound City Echo</b><small>A city, by feeling: a sound map</small></a><div class="ut"><span class="ut-img code"><i>await initHydra({ detectAudio: true })</i><i>let speed = .95  // chill</i><i>slider(700, 400, 2600)</i><i>noise(3, .1).out()</i></span><b>Live-coded music</b><small>Strudel + Hydra · group assignment</small></div><a class="ut" href="https://hancyhxy.github.io/virtual_band/" target="_blank" rel="noopener"><span class="ut-img" style="background-image:url('/gallery/interactive-virtual-drum-kit/public/cover.png')"></span><b>Webcam drum kit</b><small>Hand tracking music instrument</small></a><a class="ut" href="https://hancyhxy.github.io/waywise-aid-demo/" target="_blank" rel="noopener"><span class="ut-img" style="background-image:url('media/practice/waywise-aid-demo.jpg')"></span><b>Waywise</b><small>Advanced Interaction Design demo</small></a><a class="ut" href="https://hancyhxy.github.io/jobbuddy-app/" target="_blank" rel="noopener"><span class="ut-img" style="background-image:url('media/practice/jobbuddy-app.jpg')"></span><b>JobBuddy</b><small>Event-triggered career community PWA</small></a><a class="ut" href="https://github.com/hancyhxy/ispent-a2" target="_blank" rel="noopener"><span class="ut-img" style="background-image:url('media/practice/ispent-a2-mock.jpg')"></span><b>iSpent</b><small>Goal-driven expense tracker, React + Express + MongoDB</small></a><a class="ut" href="https://hancyhxy.github.io/uts-datadriven-ValuePropositionAnalysis/" target="_blank" rel="noopener"><span class="ut-img" style="background-image:url('media/practice/uts-datadriven-ValuePropositionAnalysis.jpg')"></span><b>Bitcoin value proposition</b><small>Data-driven narrative analysis</small></a><a class="ut" href="https://hancyhxy.github.io/28watt-walkthrough/" target="_blank" rel="noopener"><span class="ut-img" style="background-image:url('media/practice/28watt-walkthrough.jpg')"></span><b>DRAWit walkthrough</b><small>From quote to approval, a service story</small></a></div>
+    <h3 class="dw-h3">On LinkedIn</h3><p>Short build notes, posted as I go.</p>
+    <div class="lps"><a class="lp" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener">HTML slides with AI ↗</a><a class="lp" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener">Three ways to write design.md ↗</a><a class="lp" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener">Claude Design, tested ↗</a><a class="lp" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener">Hardware with Claude's hands ↗</a><a class="lp" data-todo="linkedin" href="https://www.linkedin.com/in/xinyi-han-601968166/recent-activity/all/" target="_blank" rel="noopener">How I built my AI personal website ↗</a></div>
+    <a class="more" href="https://github.com/hancyhxy?tab=repositories" target="_blank" rel="noopener"><b>27 public repos</b><span>Everything else lives on GitHub →</span></a>
+  </div>
+</template>
 
 <script src="app.js"></script>
 </body>
