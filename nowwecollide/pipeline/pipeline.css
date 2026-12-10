@@ -48,3 +48,6 @@ body[data-lang=zh] .en{display:none}
 body[data-lang=zh] .vnote{display:none}
 .sbwrap[hidden]{display:none}
 @media(max-width:800px){.outl{grid-template-columns:1fr}.sbhead{flex-direction:column}.reft td.theirs{width:auto}}
+.pk{margin-top:26px;max-width:760px}
+.pk iframe{width:100%;height:640px;border:1px solid #ffffff22;border-radius:10px;background:#0b0a1a}
+@media(max-width:800px){.pk iframe{height:560px}}

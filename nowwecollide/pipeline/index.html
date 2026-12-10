@@ -42,7 +42,8 @@
 </div></section>
 <section class="pstep one" id="edit"><div class="wrap">
 <span class="n rv">05</span><h2 class="display rv">Edit</h2>
-<p class="typed lead">Coming next: ingest, picking takes and the edit history from this job.</p>
+<p class="typed lead">The agent has already tagged every clip from the shoot, so for each planned action there are several candidate takes. I only make the call. Below is the real picker from this job: tap takes to choose; on the multi-pick row, <b>the order you tap is the order in the film</b>.</p>
+<div class="pk rv"><iframe src="picker/" title="Take picker, Swisse job" loading="lazy"></iframe><p class="ex-note">Live demo, works on phone and desktop. Real candidates from the Swisse shoot (low-res previews).</p></div>
 </div></section>
 <section class="pstep one" id="publish"><div class="wrap">
 <span class="n rv">06</span><h2 class="display rv">Publish &amp; data</h2>
@@ -50,6 +51,10 @@
 </div></section>
 <section class="cta"><div class="wrap"><h2 class="display">Let's collide.</h2><div class="btns"><a class="btn" href="mailto:xinyi.han0816@outlook.com">xinyi.han0816@outlook.com</a><a class="btn ghost" href="../">Overview</a></div></div></section>
 <script src="../sub.js"></script><script>(()=>{const q=s=>[...document.querySelectorAll(s)];
+function lang(l){document.body.dataset.lang=l;q('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l))}
+q('.lang button').forEach(b=>b.onclick=()=>lang(b.dataset.l));lang('en');
+q('.vtabs button').forEach(b=>b.onclick=()=>{q('.vtabs button').forEach(x=>x.classList.toggle('on',x===b));q('.sbwrap').forEach(w=>w.hidden=w.dataset.v!==b.dataset.v)})})()</script>
+<script>(()=>{const q=s=>[...document.querySelectorAll(s)];
 function lang(l){document.body.dataset.lang=l;q('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l))}
 q('.lang button').forEach(b=>b.onclick=()=>lang(b.dataset.l));lang('en');
 q('.vtabs button').forEach(b=>b.onclick=()=>{q('.vtabs button').forEach(x=>x.classList.toggle('on',x===b));q('.sbwrap').forEach(w=>w.hidden=w.dataset.v!==b.dataset.v)})})()</script>
