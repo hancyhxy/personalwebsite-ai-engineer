@@ -909,3 +909,29 @@ body[data-ch=cxai] .ctx{opacity:0}
 .ut:hover .ut-go,.ut-in:hover .ut-go{background:var(--cyan);color:var(--ink)}
 .ut small{display:block}
 .ut .soc{display:block}
+
+/* R5: 44px cards, number badge on the card, labels step down when the plot is crowded */
+.dot .sq{width:var(--s,44px)}
+.dot .lbl{top:calc(100% + 4px);max-width:84px}
+.dot .lbl b{font-size:9px;line-height:1.2}
+.dot .lbl em{font-size:8px;margin-top:1px}
+.dot .sq u{left:2px;bottom:2px;padding:0 2px;font:700 6.5px/1.35 ui-monospace,Menlo,monospace;white-space:nowrap;background:#000d}
+.dot:hover .sq u{display:block}
+.plot.tight .dot .sq u{display:block}
+.dot:hover .sq,.dot:focus-visible .sq{transform:scale(1.25)}
+.dot:hover .lbl,.dot:focus-visible .lbl{max-width:180px;width:max-content;z-index:6}
+.dot:hover .lbl b{font-size:10.5px}
+.dot:hover .lbl em{font-size:9.5px}
+.plot.lv-noem:not(.org) .dot .lbl em{display:none}
+.plot.lv-nolbl:not(.org) .dot .lbl{display:none}
+.plot.lv-noem:not(.org) .dot:hover .lbl em,.plot.lv-nolbl:not(.org) .dot:hover .lbl em{display:block}
+.plot.lv-nolbl:not(.org) .dot:hover .lbl{display:block}
+.plot.org .dot .lbl{width:var(--cw,80px);max-width:var(--cw,80px);white-space:nowrap}
+.plot.org .dot .lbl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plot.org .dot .lbl em{display:none}
+.plot.org .dot:hover .lbl{width:max-content;max-width:180px;white-space:normal}
+.plot.org .dot:hover .lbl b{white-space:normal}
+.plot.org .dot:hover .lbl em{display:block}
+.dot .sq.txt i{font-size:7px}
+.dot .lbl{max-width:78px}
+.dot .lbl b{font-size:8.5px}
