@@ -47,10 +47,20 @@
 </div></section>
 <section class="pstep one" id="publish"><div class="wrap">
 <span class="n rv">06</span><h2 class="display rv">Publish &amp; data</h2>
-<p class="typed lead">Coming next: our deal assistant and daily metrics.</p>
+<p class="typed lead">After posting, the job doesn't end. Our own tool, <b>Social Media Loop</b>, keeps the deal and the post tied together: the brand order, the shoot and publish dates, the live post's public numbers, and whether the brand has paid. Below is the real app, filled with demo data. <b>Every amount is blurred.</b></p>
+<div class="phones rv">
+<figure><img src="sml-orders.jpg" alt="Orders tab: one Swisse order, awaiting payment" loading="lazy"><figcaption><b>Orders</b>One order per brand deal, with a status from registered to paid. The Swisse job is linked to its post.</figcaption></figure>
+<figure><img src="sml-works2.jpg" alt="Works tab: the post with likes, saves and comments, linked to its order" loading="lazy"><figcaption><b>Works</b>Each post shows its public numbers and which order it fulfils. Numbers are collected daily.</figcaption></figure>
+<figure><img src="sml-home.jpg" alt="Home: what is waiting to be settled" loading="lazy"><figcaption><b>Home</b>What is waiting to be settled, and what is still in progress.</figcaption></figure>
+</div>
+<p class="ex-note">Demo data on a local copy of the app (real interface, invented numbers). Payment is only ever marked by a person, never inferred from post performance.</p>
 </div></section>
 <section class="cta"><div class="wrap"><h2 class="display">Let's collide.</h2><div class="btns"><a class="btn" href="mailto:xinyi.han0816@outlook.com">xinyi.han0816@outlook.com</a><a class="btn ghost" href="../">Overview</a></div></div></section>
 <script src="../sub.js"></script><script>(()=>{const q=s=>[...document.querySelectorAll(s)];
+function lang(l){document.body.dataset.lang=l;q('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l))}
+q('.lang button').forEach(b=>b.onclick=()=>lang(b.dataset.l));lang('en');
+q('.vtabs button').forEach(b=>b.onclick=()=>{q('.vtabs button').forEach(x=>x.classList.toggle('on',x===b));q('.sbwrap').forEach(w=>w.hidden=w.dataset.v!==b.dataset.v)})})()</script>
+<script>(()=>{const q=s=>[...document.querySelectorAll(s)];
 function lang(l){document.body.dataset.lang=l;q('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l))}
 q('.lang button').forEach(b=>b.onclick=()=>lang(b.dataset.l));lang('en');
 q('.vtabs button').forEach(b=>b.onclick=()=>{q('.vtabs button').forEach(x=>x.classList.toggle('on',x===b));q('.sbwrap').forEach(w=>w.hidden=w.dataset.v!==b.dataset.v)})})()</script>
