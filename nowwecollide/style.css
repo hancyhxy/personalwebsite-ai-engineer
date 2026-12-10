@@ -637,3 +637,8 @@ html.dw-lock{overflow:hidden}
 .dw-h3{margin:50px 0 6px;font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase}
 .dw-in .lps{margin-top:14px}
 @media (max-width:820px){.dw-in{padding:28px 20px 50px}.dw-in .uts{grid-template-columns:1fr 1fr}}
+.pr.feat{grid-template-columns:minmax(0,7fr) minmax(0,5fr);border-color:#4ae0f966;background:#4ae0f90a;margin-bottom:26px}
+.pr.feat .pr-img{aspect-ratio:1680/880}
+.pr.feat p a{color:var(--cyan)}
+.pr-note{font-size:13px;color:#9ca3af!important;border-left:2px solid #ffffff33;padding-left:10px}
+@media (max-width:820px){.pr.feat{grid-template-columns:1fr}}
