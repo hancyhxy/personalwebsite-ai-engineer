@@ -389,7 +389,10 @@
     const v = e.target;
     if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
   }), { threshold: 0.3 });
-  document.querySelectorAll('video').forEach(v => vio.observe(v));
+  document.querySelectorAll('video:not([data-manual])').forEach(v => vio.observe(v));
+  // films with sound never autoplay; they only pause when scrolled away
+  const mio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.pause(); }), { threshold: 0 });
+  document.querySelectorAll('video[data-manual]').forEach(v => mio.observe(v));
 
   /* ---------- details drawer: slides in from the right, × closes ---------- */
   const drawer = $('#drawer'), dwBody = $('#dwBody'), dwTitle = $('#dwTitle');
@@ -562,7 +565,7 @@
     ['#journey', 'Journey', 'Parsons → Alibaba → ByteDance → creator → UTS'],
     ['#cxai', 'Content × AI', 'Twelve works on two axes'],
     ['#studio', '01 Studio', 'Three accounts, one AI pipeline'],
-    ['#products', '02 Hey Atu', 'Product · traffic · marketing'],
+    ['#products', '02 Products', 'Hey Atu · Han Studio'],
     ['#practice', '03 Practice', 'Products, music, stories, tools'],
     ['#earlier', '04 Before', 'Alibaba · ByteDance'],
   ];
