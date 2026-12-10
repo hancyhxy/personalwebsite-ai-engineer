@@ -620,7 +620,7 @@ html.dw-lock{overflow:hidden}
 #drawer[hidden]{display:none}
 #drawer{position:fixed;inset:0;z-index:100;color:#fff;font-family:"Space Grotesk",system-ui,sans-serif}
 .dw-scrim{position:absolute;inset:0;background:#05040dcc;opacity:0;transition:opacity .4s}
-.dw-panel{position:absolute;top:0;right:0;bottom:0;width:min(1040px,94vw);background:var(--ink);border-left:1px solid #ffffff22;box-shadow:-40px 0 80px -20px #000;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.dw-panel{position:absolute;inset:0;width:100%;height:100%;background:var(--ink);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
 #drawer.open .dw-scrim{opacity:1}
 #drawer.open .dw-panel{transform:none}
 .dw-head{flex:none;display:flex;justify-content:space-between;align-items:center;height:58px;padding:0 14px 0 24px;border-bottom:1px solid #ffffff14;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}

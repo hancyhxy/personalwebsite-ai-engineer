@@ -118,3 +118,10 @@ body[data-lang=zh] .vnote{display:none}
 .ovbox img{display:block;width:100%;height:auto}
 .ovhint{display:block;margin-top:6px;color:#8b9099;font:500 11px ui-monospace,Menlo,monospace;font-style:normal}
 @media(max-width:800px){.rtop{grid-template-columns:1fr}.ovbox{height:420px}}
+/* v14 publish loop */
+.loop4{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 26px}
+.loop4 span{border:1px solid #ffffff2a;border-radius:999px;padding:8px 16px 8px 8px;font:600 13px "Space Grotesk",sans-serif}
+.loop4 span b{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--red);color:#fff;font-size:12px}
+.loop4 i{color:var(--red);font-style:normal}
+.phones.ph4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.phones.ph4{grid-template-columns:repeat(2,1fr)}}

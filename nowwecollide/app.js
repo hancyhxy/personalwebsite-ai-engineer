@@ -393,9 +393,9 @@
 
   /* ---------- details drawer: slides in from the right, × closes ---------- */
   const drawer = $('#drawer'), dwBody = $('#dwBody'), dwTitle = $('#dwTitle');
-  let lastBtn = null;
+  let lastBtn = null, keepY = 0;
   function openDrawer(btn) {
-    lastBtn = btn;
+    lastBtn = btn; keepY = scrollY;
     const src = btn.dataset.drawer;
     dwTitle.textContent = btn.dataset.title || '';
     dwBody.innerHTML = '';
@@ -424,10 +424,10 @@
     document.documentElement.classList.remove('dw-lock');
     setTimeout(() => { drawer.hidden = true; dwBody.innerHTML = ''; }, reduce ? 0 : 450);
     lastBtn && lastBtn.focus({ preventScroll: true });
+    scrollTo(0, keepY);
   }
   document.querySelectorAll('[data-drawer]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openDrawer(b); }));
   drawer.querySelector('.dw-x').addEventListener('click', closeDrawer);
-  drawer.querySelector('.dw-scrim').addEventListener('click', closeDrawer);
   addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 
   /* ---------- pipeline hero: steps light up one by one, on a loop ---------- */
