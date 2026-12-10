@@ -125,3 +125,5 @@ body[data-lang=zh] .vnote{display:none}
 .loop4 i{color:var(--red);font-style:normal}
 .phones.ph4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:900px){.phones.ph4{grid-template-columns:repeat(2,1fr)}}
+.rframes.one{display:block;position:relative;max-width:300px}
+.rf-tag{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:999px;background:#000b;color:#e5e7eb;font:500 10.5px ui-monospace,Menlo,monospace}
