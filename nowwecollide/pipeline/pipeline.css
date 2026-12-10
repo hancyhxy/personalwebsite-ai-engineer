@@ -145,3 +145,5 @@ body[data-lang=zh] .vnote{display:none}
 .phrow.films{display:flex;gap:18px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}.phrow.films .phfig{flex:0 0 200px;scroll-snap-align:start}
 @media(max-width:800px){.pmock.pmw{grid-template-columns:1fr;justify-items:stretch}.bwin .pgrid{grid-template-columns:repeat(3,1fr)}.bw-body{height:520px}.bw-tabs button{padding:8px 10px;font-size:11.5px}}
 .tl{grid-template-columns:repeat(5,1fr)}.tl-line{left:10%;right:10%}
+.mini tr.used td{background:#4ae0f912}
+.mini em.used{display:block;margin-top:4px;font:600 11px/1.3 ui-monospace,Menlo,monospace;font-style:normal;color:#4ae0f9}
