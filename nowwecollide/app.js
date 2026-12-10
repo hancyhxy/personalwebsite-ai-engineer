@@ -128,67 +128,62 @@
   }
   $('#intro').addEventListener('click', () => { skipType = true; });
 
-  /* ---------- 02 horizontal journey: spring-driven, with parallax and snap ---------- */
+  /* ---------- 02 horizontal journey: CSS scroll-snap holds each chapter; transform follows with light smoothing ---------- */
   const journey = $('#journey'), track = $('#track'), bar = $('#jbar');
   const panelEls = [...track.children];
   const n = panelEls.length;
   const bgs = panelEls.map(p => p.querySelector('.p-bg'));
   const texts = panelEls.map(p => p.querySelector('.p-text'));
   const sides = panelEls.map(p => p.querySelector('.p-grid > :last-child'));
-  let x = 0, v = 0, target = 0, raf = 0;
-
-  function progress() {
-    const total = journey.offsetHeight - innerHeight;
-    return clamp(-journey.getBoundingClientRect().top / total);
-  }
+  let x = 0, target = 0, raf = 0, jTop = 0, jTotal = 1;
+  const measureJ = () => { jTop = journey.offsetTop; jTotal = journey.offsetHeight - innerHeight; };
+  measureJ();
   function step() {
     const W = innerWidth;
-    const p = progress();
+    const p = clamp((scrollY - jTop) / jTotal);
     target = -p * (n - 1) * W;
-    if (reduce) { x = target; v = 0; }
-    else { v += (target - x) * 0.085; v *= 0.78; x += v; }   // under-damped spring: a little overshoot
+    const prev = x;
+    x = reduce ? target : x + (target - x) * 0.22;
+    if (Math.abs(target - x) < 0.5) x = target;
+    const v = x - prev;
     track.style.transform = `translate3d(${x}px,0,0)`;
     bar.style.width = (p * 100) + '%';
-    const skew = clamp(-v * 0.04, -5, 5);
+    const skew = clamp(-v * 0.02, -3, 3);
     panelEls.forEach((el, i) => {
-      const off = x + i * W;                       // 0 when this panel is centred
+      const off = x + i * W;
       if (Math.abs(off) > W * 1.2) return;
-      if (bgs[i]) bgs[i].style.transform = `translate3d(${-off * 0.35}px,0,0) scale(1.06)`;
-      if (texts[i]) texts[i].style.transform = `translate3d(${off * 0.10 + v * 0.5}px,0,0) skewX(${skew}deg)`;
-      if (sides[i]) sides[i].style.transform = `translate3d(${off * 0.22 + v * 0.9}px,0,0) skewX(${skew * 0.6}deg)`;
+      if (bgs[i]) bgs[i].style.transform = `translate3d(${-off * 0.3}px,0,0) scale(1.06)`;
+      if (texts[i]) texts[i].style.transform = `translate3d(${off * 0.08}px,0,0) skewX(${skew}deg)`;
+      if (sides[i]) sides[i].style.transform = `translate3d(${off * 0.18}px,0,0) skewX(${skew * 0.6}deg)`;
     });
-    raf = (Math.abs(target - x) > 0.3 || Math.abs(v) > 0.3) ? requestAnimationFrame(step) : 0;
+    raf = x !== target ? requestAnimationFrame(step) : 0;
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
-
-  // snap to a chapter when scrolling stops: a small push in either direction moves one chapter
-  let idle = 0, anchor = 0, snapping = false;
+  // directional snap: a small push moves exactly one chapter, settles on the frame
+  let anchor = 0, idle = 0, snapping = false;
+  const inJourney = () => scrollY >= jTop - 2 && scrollY <= jTop + jTotal + 2;
   function snap() {
-    const rect = journey.getBoundingClientRect();
-    const total = journey.offsetHeight - innerHeight;
-    if (rect.top > 0 || rect.bottom < innerHeight) return;
-    const seg = total / (n - 1);
-    const pos = -rect.top / seg;                  // fractional chapter
+    if (!inJourney()) return;
+    const seg = jTotal / (n - 1);
+    const pos = (scrollY - jTop) / seg;
     const d = pos - anchor;
-    let idx = anchor;
-    if (Math.abs(d) > 0.12) idx = anchor + Math.sign(d) * Math.max(1, Math.round(Math.abs(d)));
+    let idx = Math.abs(d) > 0.08 ? anchor + Math.sign(d) * Math.max(1, Math.round(Math.abs(d))) : anchor;
     idx = Math.max(0, Math.min(n - 1, idx));
     anchor = idx;
-    const to = window.scrollY + rect.top + idx * seg;
-    if (Math.abs(to - window.scrollY) > 4) { snapping = true; window.scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' }); }
+    const to = jTop + idx * seg;
+    if (Math.abs(to - scrollY) > 2) { snapping = true; window.scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' }); }
   }
-  function syncAnchor() {
-    const total = journey.offsetHeight - innerHeight;
-    anchor = Math.round(clamp(-journey.getBoundingClientRect().top / total) * (n - 1));
-  }
+  const settle = () => {
+    if (snapping) { snapping = false; anchor = Math.round(clamp((scrollY - jTop) / jTotal) * (n - 1)); return; }
+    snap();
+  };
   addEventListener('scroll', () => {
-    kick(); clearTimeout(idle);
-    const r = journey.getBoundingClientRect();
-    if (r.top > 0 || r.bottom < innerHeight) { syncAnchor(); return; }   // outside: keep anchor at the edge chapter
-    idle = setTimeout(() => { if (snapping) { snapping = false; syncAnchor(); return; } snap(); }, 140);
+    kick();
+    if (!inJourney()) { anchor = Math.round(clamp((scrollY - jTop) / jTotal) * (n - 1)); return; }
+    clearTimeout(idle); idle = setTimeout(settle, 'onscrollend' in window ? 400 : 120);
   }, { passive: true });
-  addEventListener('resize', () => { x = target = -progress() * (n - 1) * innerWidth; kick(); });
-  x = target = -progress() * (n - 1) * innerWidth;
+  if ('onscrollend' in window) addEventListener('scrollend', () => { clearTimeout(idle); if (inJourney()) settle(); });
+  addEventListener('resize', () => { measureJ(); x = target = -clamp((scrollY - jTop) / jTotal) * (n - 1) * innerWidth; kick(); });
   kick();
 
   /* ---------- 03 Content × AI: title → chart → three regions → zoom into block 01 ---------- */
@@ -200,6 +195,7 @@
   const dots = [...plot.querySelectorAll('.dot')];
   const regions = [...plot.querySelectorAll('.rg')];
   const quads = [...plot.querySelectorAll('.q')];
+  const clusterBtn = $('#clusterBtn'), clusterPop = $('#clusterPop');
   [...axes, trend].forEach(el => el.setAttribute('pathLength', '1'));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
   const ease = t => 1 - Math.pow(1 - t, 3);
@@ -258,23 +254,13 @@
       d.style.pointerEvents = t > 0.9 ? 'auto' : 'none';
     });
     // 4. the logic: quadrants, trend arrow, then a light frame around each block
-    quads.forEach((q, i) => q.style.opacity = ease(seg(p, 0.58 + i * 0.012, 0.66 + i * 0.012)));
-    trend.style.strokeDashoffset = 1 - inOut(seg(p, 0.62, 0.72));
-    trendLbl.style.opacity = ease(seg(p, 0.68, 0.74));
-    regions.forEach((r, i) => {
-      const k = ease(seg(p, 0.74 + i * 0.03, 0.82 + i * 0.03));
-      r.style.opacity = k;
-      r.style.setProperty('--draw', k);
-      r.classList.toggle('on', k > 0.9);
-    });
-    // 5. zoom into block 01 and hand over to the section
-    const z = inOut(seg(p, 0.9, 1));
-    plot.style.transformOrigin = '56.5% 17%';
-    plot.style.transform = `translate(-50%,-50%) scale(${1 + z * 2.6})`;
-    plot.style.opacity = 1 - seg(p, 0.95, 1);
-    plot.style.filter = z > 0 ? `blur(${z * 4}px)` : '';
+    quads.forEach((q, i) => q.style.opacity = ease(seg(p, 0.6 + i * 0.012, 0.68 + i * 0.012)));
+    trend.style.strokeDashoffset = 1 - inOut(seg(p, 0.66, 0.78));
+    trendLbl.style.opacity = ease(seg(p, 0.74, 0.8));
+    clusterBtn.classList.toggle('show', p > 0.62);
   }
-  addEventListener('scroll', renderChart, { passive: true });
+  let chartRaf = 0;
+  addEventListener('scroll', () => { if (!chartRaf) chartRaf = requestAnimationFrame(() => { chartRaf = 0; renderChart(); }); }, { passive: true });
   addEventListener('resize', () => { geo = null; renderChart(); });
   document.fonts && document.fonts.ready.then(() => { geo = null; renderChart(); });
   renderChart();
@@ -291,7 +277,21 @@
     });
     d.addEventListener('mouseleave', () => { plot.classList.remove('hovering'); readout.classList.remove('on'); });
   });
-  const blkOf = { 'rg-c': 'c', 'rg-b': 'b', 'rg-s': 's' };
+
+  // click to cluster: frames draw around the three blocks and a panel names them
+  function setCluster(on) {
+    plot.classList.toggle('clustered', on);
+    clusterPop.hidden = !on;
+    clusterBtn.textContent = on ? '✕ Clear' : '✦ Cluster my work';
+  }
+  clusterBtn.addEventListener('click', () => setCluster(!plot.classList.contains('clustered')));
+  clusterPop.querySelector('.cp-x').addEventListener('click', () => setCluster(false));
+  clusterPop.querySelectorAll('.cp-row').forEach((row, i) => {
+    const blk = ['c', 'b', 'p'][i];
+    row.addEventListener('mouseenter', () => { plot.classList.add('rg-hover'); dots.forEach(d => d.classList.toggle('hl', d.dataset.blk === blk)); });
+    row.addEventListener('mouseleave', () => plot.classList.remove('rg-hover'));
+  });
+  const blkOf = { 'rg-c': 'c', 'rg-b': 'b', 'rg-s': 'p' };
   regions.forEach(r => {
     const blk = blkOf[[...r.classList].find(c => blkOf[c])];
     r.addEventListener('mouseenter', () => { plot.classList.add('rg-hover'); dots.forEach(d => d.classList.toggle('hl', d.dataset.blk === blk)); });
@@ -315,8 +315,9 @@
   document.querySelectorAll('.rv, .acc, .ind').forEach(el => rvObs.observe(el));
   if (reduce) document.querySelectorAll('.rv, .acc, .ind').forEach(el => el.classList.add('in'));
 
-  const pipe = $('#pipe'), rail = $('#piperail'), steps = [...pipe.querySelectorAll('.step')];
+  const pipe = $('#pipe'), rail = $('#piperail'), steps = pipe ? [...pipe.querySelectorAll('.step')] : [];
   function renderPipe() {
+    if (!pipe) return;
     const r = pipe.getBoundingClientRect();
     const k = clamp((innerHeight * 0.6 - r.top) / r.height);
     rail.style.height = (k * 100) + '%';

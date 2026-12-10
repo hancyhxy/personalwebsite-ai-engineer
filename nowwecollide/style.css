@@ -437,3 +437,77 @@ ul.points li{border-left:3px solid var(--red);padding:4px 0 4px 14px;color:#e5e7
 .rg:hover span{color:#fff}
 .q{z-index:0}
 .rg-s span{top:auto!important;bottom:-10px}
+
+/* ===== v8: cluster button, studio board, practice ===== */
+
+.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
+#cxai{height:300vh}
+.cluster-btn{position:absolute;right:4vw;top:24px;z-index:6;padding:10px 18px;border-radius:999px;border:1.5px solid var(--cyan);background:#4ae0f914;color:#fff;font:600 13px "Space Grotesk",sans-serif;letter-spacing:.04em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s,background .2s,transform .2s}
+.cluster-btn.show{opacity:1;pointer-events:auto;animation:pulse 2.4s ease-in-out infinite}
+.cluster-btn:hover{background:var(--cyan);color:var(--ink);transform:translateY(-1px)}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #4ae0f91a}}
+.plot.clustered .rg{opacity:1;--draw:1;pointer-events:auto}
+.rg::before{transition:clip-path 1s cubic-bezier(.6,0,.2,1),border-color .25s}
+.plot.clustered .rg-b::before{transition-delay:.15s}.plot.clustered .rg-s::before{transition-delay:.3s}
+.rg{transition:opacity .3s}
+.cluster-pop{position:absolute;right:4vw;top:72px;z-index:7;width:min(360px,88vw);padding:20px;background:#100f22f2;border:1px solid #ffffff2a;border-radius:14px;box-shadow:0 30px 70px -20px #000;backdrop-filter:blur(8px);animation:popin .5s cubic-bezier(.2,1.4,.3,1)}
+@keyframes popin{from{opacity:0;transform:translateY(-10px) scale(.96)}}
+.cluster-pop[hidden]{display:none}
+.cp-k{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.cp-x{position:absolute;right:10px;top:8px;border:0;background:none;color:#fff;font-size:22px;cursor:pointer}
+.cp-row{display:grid;grid-template-columns:34px 1fr;gap:2px 10px;padding:12px;border-radius:10px;text-decoration:none;border-left:3px solid var(--c);margin-top:8px;transition:background .2s}
+.cp-row:hover{background:#ffffff0d}
+.cp-row em{grid-row:1/3;font:400 24px/1 Anton,Impact,sans-serif;font-style:normal;color:var(--red)}
+.cp-row b{font-size:15px}.cp-row span{font-size:13px;color:#9ca3af}
+.cp-row.c{--c:var(--cyan)}.cp-row.b{--c:var(--red)}.cp-row.s{--c:#ffffff66}
+
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.acct{padding:26px 24px;border:1.5px solid #ffffff1f;background:#12112a;border-radius:6px;display:flex;flex-direction:column;gap:12px}
+.acct.hot{border-color:#ef413588;background:linear-gradient(160deg,#ef41351c,#12112a 60%)}
+.acct:nth-child(2){transition-delay:.12s}.acct:nth-child(3){transition-delay:.24s}
+.a-tag{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.acct h3{margin:0;font-size:22px}
+.big{display:flex;align-items:flex-end;gap:10px}
+.big strong{font:400 88px/.8 Anton,Impact,sans-serif;color:#fff}
+.big span{color:#9ca3af;font-size:13px;line-height:1.3;padding-bottom:4px}
+.kv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.kv li{font-size:12px;color:#9ca3af;border-top:1px solid #ffffff1a;padding-top:8px}
+.kv b{display:block;font:400 24px/1.1 Anton,Impact,sans-serif;color:#fff}
+.brands{margin:auto 0 0;font-size:13px;color:#e5e7eb;font-weight:500}
+.deep{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dp{display:flex;flex-direction:column;gap:8px;padding:22px 20px;border:1.5px solid #ffffff22;text-decoration:none;border-radius:6px;transition:border-color .25s,transform .3s cubic-bezier(.2,1.4,.3,1),background .25s}
+.dp:hover{border-color:var(--cyan);transform:translateY(-4px);background:#4ae0f90a}
+.dp span{font:400 34px/1 Anton,Impact,sans-serif;color:var(--red)}
+.dp b{font:400 24px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.dp p{margin:0;font-size:14px;color:#9ca3af}
+.dp:nth-child(2){transition-delay:.08s}.dp:nth-child(3){transition-delay:.16s}.dp:nth-child(4){transition-delay:.24s}
+
+.prs{display:grid;gap:16px}
+.pr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:26px;align-items:center;padding:16px;border:1px solid #ffffff1a;border-radius:6px}
+.pr:first-child{grid-template-columns:minmax(0,6fr) minmax(0,5fr);border-color:#4ae0f966;background:#4ae0f90a}
+.pr-img{aspect-ratio:16/10;background:#111 center/cover;border-radius:4px}
+.pr-k{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.pr h4{margin:6px 0 8px;font:400 30px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
+.pr p{margin:0 0 12px;color:#d1d5db}
+.pr-links{display:flex;gap:10px;flex-wrap:wrap}
+.pr-links a{font:600 12px ui-monospace,Menlo,monospace;color:var(--cyan);text-decoration:none;border:1px solid #4ae0f955;padding:6px 10px}
+.pr-links a:hover{background:var(--cyan);color:var(--ink)}
+.lps{display:flex;flex-wrap:wrap;gap:10px}
+.lp{padding:12px 16px;border:1px solid #ffffff22;text-decoration:none;font-size:14px;border-radius:999px}
+.lp:hover{border-color:var(--cyan)}
+.uts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ut{text-decoration:none;display:block}
+.ut-img{display:block;aspect-ratio:16/10;background:#111 center/cover;border-radius:4px;margin-bottom:8px;transition:transform .3s}
+.ut:hover .ut-img{transform:scale(1.03)}
+.ut b{display:block;font-size:15px}.ut small{color:#9ca3af;font-size:12px}
+.ut-img.code{background:#0b1a0b;border:1px solid #2bd65a44;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:5px;overflow:hidden}
+.ut-img.code i{font:500 10.5px/1.3 ui-monospace,Menlo,monospace;font-style:normal;color:#5df08a;white-space:nowrap;animation:codeglow 2.4s ease-in-out infinite}
+.more{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding:22px 24px;border:1.5px dashed #ffffff33;text-decoration:none;border-radius:6px}
+.more:hover{border-color:var(--cyan)}
+.more b{font:400 28px/1 Anton,Impact,sans-serif;text-transform:uppercase}.more span{color:var(--cyan)}
+@media (max-width:820px){
+  .board,.deep{grid-template-columns:1fr}
+  .pr,.pr:first-child{grid-template-columns:1fr}
+  .uts{grid-template-columns:repeat(2,1fr)}
+  .cluster-btn{top:14px;right:14px;font-size:12px;padding:8px 14px}
+}
