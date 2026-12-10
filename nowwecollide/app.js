@@ -24,14 +24,14 @@
     el._odo = true;
   }
   function odoReset(el) { odoPrep(el); el._digits.forEach(([s]) => { s.style.transition = 'none'; s.style.transform = 'translateY(0)'; }); el.classList.remove('rolled'); }
-  function odoRun(el) {
+  function odoRun(el, dur) {
     odoPrep(el);
     const n = el._digits.length;
     el._digits.forEach(([s, d], i) => {
       const to = `translateY(${-(10 + d)}em)`;
       if (reduce) { s.style.transition = 'none'; s.style.transform = to; return; }
       s.style.transition = 'none'; s.style.transform = 'translateY(0)'; void s.offsetHeight;
-      s.style.transition = `transform ${1.2 + (n - i) * 0.18}s cubic-bezier(.16,.84,.12,1) ${i * 0.05}s`;
+      s.style.transition = dur ? `transform ${dur + (n - i) * 0.04}s cubic-bezier(.2,.9,.12,1)` : `transform ${1.2 + (n - i) * 0.18}s cubic-bezier(.16,.84,.12,1) ${i * 0.05}s`;
       s.style.transform = to;
     });
     el.classList.add('rolled');
@@ -353,7 +353,18 @@
     if (!e.isIntersecting) return;
     odoRun(e.target); odoObs.unobserve(e.target);
   }), { threshold: 0.6 });
-  document.querySelectorAll('.odo').forEach(el => { odoPrep(el); if (!el.closest('#journey')) odoObs.observe(el); });
+  document.querySelectorAll('.odo').forEach(el => { odoPrep(el); if (!el.closest('#journey, #results')) odoObs.observe(el); });
+
+  /* ---------- results: every number and chart lands at the same moment, once ---------- */
+  const resEl = $('#results');
+  if (resEl) {
+    const go = () => {
+      resEl.classList.add('go');
+      resEl.querySelectorAll('.odo').forEach((el, i) => odoRun(el, reduce ? 0 : 0.75 + (i % 3) * 0.12));
+    };
+    if (reduce) { resEl.classList.add('go', 'still'); resEl.querySelectorAll('.odo').forEach(el => odoRun(el)); }
+    else new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { go(); ob.disconnect(); } }), { threshold: 0.3 }).observe(resEl);
+  }
 
   /* ---------- section titles: letters resolve from blur, one by one ---------- */
   document.querySelectorAll('.sec-head h2, .dw-split').forEach(h => {
@@ -433,7 +444,7 @@
   const CH = [
     ['#intro', 'Hi', 'Sydney · for Now We Collide'],
     ['#journey', 'Journey', 'Parsons → Alibaba → ByteDance → creator → UTS'],
-    ['#results', 'Results', 'What AI changed in our studio'],
+    ['#results', 'Results', 'In numbers'],
     ['#studio', '01 Studio', 'Three accounts, one AI pipeline'],
     ['#products', '02 Products', 'Hey Atu · Han Studio'],
     ['#practice', '03 Practice', 'Products, music, stories, tools'],
