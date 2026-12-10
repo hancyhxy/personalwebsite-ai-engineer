@@ -901,3 +901,7 @@ body[data-ch=cxai] .ctx{opacity:0}
 .plot.tight .dot .lbl em{font-size:8.5px}
 .plot.tight .dot .sq u{display:none}
 .plot.tight .dot .sq.txt i{font-size:6.5px}
+.ut-in{display:block;text-decoration:none;color:inherit}
+.ut-in:hover .ut-img{transform:scale(1.03)}
+.ut .soc{margin-top:6px}
+.ut .soc b{display:inline;font-size:inherit}
