@@ -710,7 +710,7 @@ body.is-opening .idtag,body.is-opening .rail,body.is-opening .ctx{opacity:0}
 .pm-fs{top:150px;font-size:9.5px;padding:3px 9px}
 .phfig figcaption{margin-top:12px;font-size:12px}
 .phfig figcaption b{font-size:13px}
-@media (min-width:1360px){.phrow{justify-content:center;overflow:visible}}
+@media (min-width:1600px){.phrow{justify-content:center;overflow:visible}}
 #studio .pipe-hero{margin-top:56px}
 
 /* 02 products: Hey Atu + Han Studio, then the films with sound */
@@ -896,3 +896,14 @@ body.is-opening .idtag,body.is-opening .rail,body.is-opening .ctx{opacity:0}
 .sl-thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2px}
 .pdf-box{height:65vh;max-height:680px}
 @media (max-width:600px){.dw-in{padding:36px 18px 56px}.sl img{max-height:none;width:100%}}
+.hs-phones .phfig{flex:0 1 180px;min-width:0}
+.hs-phones .pm{width:100%;aspect-ratio:9/19}
+.prod>.prod-media{min-width:0}
+
+/* ===== scrollbars: thin, grey, quiet (Firefox + WebKit); applies to every inner scroller ===== */
+body *{scrollbar-width:thin;scrollbar-color:#3a3d44 transparent}
+body *:hover{scrollbar-color:#555a63 transparent}
+body *::-webkit-scrollbar{width:6px;height:6px;background:transparent}
+body *::-webkit-scrollbar-track{background:transparent}
+body *::-webkit-scrollbar-thumb{background:#3a3d44;border-radius:6px}
+body *::-webkit-scrollbar-thumb:hover{background:#555a63}
