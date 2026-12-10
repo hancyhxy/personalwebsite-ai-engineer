@@ -91,3 +91,6 @@ body.embed .sub-bar,body.embed .cta{display:none}
 body.embed .sub-hero{padding-top:40px}
 body.embed .tl-stage{height:calc(100vh - 40px)}
 body.embed .tl-stage.up{height:150px}
+body.embed .tl-dock{top:0}
+body.embed .pstep{scroll-margin-top:170px}
+.tl-dock{background:#090816}
