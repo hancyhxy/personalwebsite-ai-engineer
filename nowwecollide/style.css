@@ -905,3 +905,6 @@ body[data-ch=cxai] .ctx{opacity:0}
 .ut-in:hover .ut-img{transform:scale(1.03)}
 .ut .soc{margin-top:6px}
 .ut .soc b{display:inline;font-size:inherit}
+.ut-go{display:inline-block;margin-top:6px;font:600 11px ui-monospace,Menlo,monospace;color:var(--cyan);border:1px solid #4ae0f955;padding:4px 8px}
+.ut:hover .ut-go,.ut-in:hover .ut-go{background:var(--cyan);color:var(--ink)}
+.ut small{display:block}
