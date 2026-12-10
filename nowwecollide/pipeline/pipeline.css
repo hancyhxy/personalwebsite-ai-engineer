@@ -19,7 +19,7 @@ td{vertical-align:top;padding:12px;border-bottom:1px solid #ffffff12;font-size:1
 .strip.s6 img{aspect-ratio:9/12}
 .mini td,.mini th{padding:8px}
 .mini .fr,.sb .fr{white-space:nowrap}
-.mini .fr img{height:84px;border-radius:3px;margin-right:3px}
+.mini .fr img{display:inline-block;vertical-align:top;height:84px;border-radius:3px;margin-right:3px}
 .no{white-space:nowrap;font:600 13px ui-monospace,Menlo,monospace}
 .no small{display:block;color:#9ca3af;font-weight:400;font-size:11px;margin-top:3px}
 .no .st{color:var(--red);font-style:normal;margin-left:3px}
