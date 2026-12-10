@@ -478,6 +478,27 @@
     for (let i = 0; i < n; i++) list.push(jt + jT * i / (n - 1));
     const ct = absTop(cx), cT = cx.offsetHeight - innerHeight;
     stopsP.forEach(p => list.push(ct + cT * p));
+    // below the chart: one stop per block (a sub-heading travels with the block under it), long blocks get even inner stops
+    const maxY = document.documentElement.scrollHeight - innerHeight, off = innerWidth < 700 ? 64 : 84;
+    const blocks = [];
+    let sec = cx.nextElementSibling;
+    while (sec) {
+      if (sec.offsetHeight) {
+        const w = sec.querySelector(':scope > .wrap');
+        const kids = w ? [...w.children].filter(c => c.offsetHeight) : [sec];
+        kids.forEach((c, i) => { if (i && kids[i - 1].classList.contains('sub-head')) return; blocks.push(i === 0 ? sec : c); });
+      }
+      sec = sec.nextElementSibling;
+    }
+    let prev = list[list.length - 1];
+    const push = y => { y = Math.min(maxY, Math.max(0, y)); if (y > prev + 40) { list.push(y); prev = y; } };
+    blocks.forEach(b => {
+      const top = absTop(b) - (b.tagName === 'SECTION' ? 0 : off);
+      while (top - prev > innerHeight * 1.05) push(prev + innerHeight * 0.8);
+      push(top);
+    });
+    while (maxY - prev > innerHeight * 1.05) push(prev + innerHeight * 0.8);
+    push(maxY);
     return list.map(Math.round);
   }
   let animating = false, lastWheel = 0, lastStep = 0, stepStart = 0, lastDelta = 0;

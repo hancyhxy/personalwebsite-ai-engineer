@@ -823,3 +823,22 @@ body[data-ch=cxai] .ctx{opacity:0}
 .pm-cap b{font:700 13px "Space Grotesk",system-ui,sans-serif}.pm-cap span{font:400 11.5px/1.35 "Space Grotesk",system-ui,sans-serif;color:#ffffffe0}
 .phfig figcaption{margin-top:16px;color:#9ca3af;font-size:13.5px;line-height:1.5;text-align:center}
 .phfig figcaption b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+
+/* v12 phone row: six cards in one horizontal row */
+.phrow{flex-wrap:nowrap;justify-content:flex-start;gap:22px;overflow-x:auto;padding:10px 4px 18px;margin:8px -4px 56px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.phfig{flex:0 0 196px;width:196px;scroll-snap-align:start}
+.pm{width:196px;border-radius:30px;padding:7px}
+.pm-notch{top:7px;width:56px;height:14px;margin-left:-28px}
+.pm-scr{border-radius:24px}
+.pm-rail{right:6px;bottom:58px;gap:9px}
+.pm-rail svg{width:21px;height:21px}
+.pm-rail b{font-size:10px}
+.pm-av{width:30px;height:30px}
+.pm-cap{left:10px;right:44px;bottom:11px}
+.pm-cap b{font-size:11.5px}.pm-cap span{font-size:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pm-wide{top:46px}
+.pm-fs{top:150px;font-size:9.5px;padding:3px 9px}
+.phfig figcaption{margin-top:12px;font-size:12px}
+.phfig figcaption b{font-size:13px}
+@media (min-width:1360px){.phrow{justify-content:center;overflow:visible}}
+#studio .pipe-hero{margin-top:56px}
