@@ -776,3 +776,23 @@ body.is-opening .idtag,body.is-opening .rail,body.is-opening .ctx{opacity:0}
 .res-c small{margin-top:auto;font:500 11px/1.45 ui-monospace,Menlo,monospace;color:#8a8a94;letter-spacing:.02em}
 @media (max-width:1100px){.res-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){#results{padding:80px 0 56px}.res-grid{grid-template-columns:1fr;gap:12px}.res-top{margin-bottom:28px}.res-c{padding:20px 18px}.res-c strong{font-size:60px}}
+
+/* ===== brand + platform matrix under the account cards ===== */
+.mx{margin-top:22px;padding:22px 24px;border:1px solid var(--line);border-radius:10px;background:#ffffff05}
+.mx+.mx{margin-top:14px}
+.mx-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.mx-h b{font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.mx-h span{font:500 12px/1.4 ui-monospace,Menlo,monospace;color:#8a8a94}
+.bchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.bchips li{padding:6px 11px;border:1px solid #ffffff22;border-radius:999px;font:500 13px/1.2 "Space Grotesk",sans-serif;color:#d4d4d8;background:#ffffff06}
+.bchips li.k{border-color:#4ae0f977;color:#fff;background:#4ae0f912}
+.pfs{display:flex;flex-wrap:wrap;gap:14px 40px}
+.pf-g{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pf-g em{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--red);margin-right:6px}
+.pf{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 9px;border:1px solid #ffffff22;border-radius:999px;font:600 14px/1 "Space Grotesk",sans-serif;color:#fff;background:#ffffff06}
+.pf-i{width:20px;height:20px;fill:#fff}
+.pf-i.xhs{fill:#ff2442}
+.pf-i.dy,.pf-i.tt{fill:#fff;filter:drop-shadow(1px 1px 0 #fe2c55) drop-shadow(-1px -1px 0 #25f4ee)}
+.pf-i.li{fill:#0a66c2;background:#fff;border-radius:3px}
+@media (max-width:600px){.mx{padding:18px 16px}.bchips li{font-size:12px;padding:5px 9px}}
+.pf-x{display:inline-grid;place-items:center;height:20px;padding:0 4px;border-radius:5px;background:#ff2442;color:#fff;font:700 9.5px/1 system-ui,sans-serif;letter-spacing:.02em}
