@@ -605,7 +605,7 @@
   const CH = [
     ['#intro', 'Hi', 'Sydney · for Now We Collide'],
     ['#journey', 'Journey', 'Parsons → Alibaba → ByteDance → creator → UTS'],
-    ['#cxai', 'Content × AI', '32 real works on two axes'],
+    ['#cxai', 'Content × AI', '31 real works on two axes'],
     ['#studio', '01 Studio', 'Three accounts, one AI pipeline'],
     ['#products', '02 Products', 'Hey Atu · Han Studio'],
     ['#practice', '03 Practice', 'Products, music, stories, tools'],
