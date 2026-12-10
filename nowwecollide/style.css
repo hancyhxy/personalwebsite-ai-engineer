@@ -725,16 +725,7 @@ body.is-opening .idtag,body.is-opening .rail,body.is-opening .ctx{opacity:0}
 .prod-body .atu-logo{margin:0}
 .prod-body p{color:#d1d5db;margin:0;font-size:15px;line-height:1.55}
 .prod-name{font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
-.films2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
-.films2-h{grid-column:1/-1;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
-.films2-h b{font:600 16px "Space Grotesk",sans-serif}
-.films2-h span{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
-.films2 figure{margin:0}
-.films2 video{width:100%;aspect-ratio:16/9;border-radius:8px;background:#000;display:block}
-.films2 figcaption{margin-top:8px;font-size:13.5px;line-height:1.45;color:#a1a1aa}
-.films2 figcaption b{color:#e4e4e7;font-weight:600}
-.films2-more{grid-column:1/-1}
-@media (max-width:820px){.prod2,.films2{grid-template-columns:1fr}}
+@media (max-width:820px){.prod2{grid-template-columns:1fr}}
 /* real LinkedIn counts under a project */
 .socs{display:flex;flex-direction:column;gap:4px;margin-top:8px}
 .soc{font:500 11.5px/1.4 ui-monospace,Menlo,monospace;color:#a1a1aa;text-decoration:none;border-left:2px solid #0a66c2;padding:2px 0 2px 8px}
@@ -801,3 +792,32 @@ body.is-opening .idtag,body.is-opening .rail,body.is-opening .ctx{opacity:0}
 .pm-wide,.phrow .pm-wide{top:50%;transform:translateY(-58%)}
 .pm-wide .pm-fs,.phrow .pm-wide .pm-fs{top:calc(100% + 14px)}
 .mx+.phrow{margin-top:40px}
+
+/* ===== 02: App Store button, Han Studio phones, big opening film + small Hey Atu films ===== */
+.store{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:8px 16px 8px 12px;border-radius:10px;background:#fff;color:#000;text-decoration:none;transition:transform .2s}
+.store:hover{transform:translateY(-2px)}
+.store svg{width:24px;height:24px;fill:#000}
+.store span{display:flex;flex-direction:column;font:600 17px/1.05 "Space Grotesk",system-ui,sans-serif}
+.store small{font:500 10px/1.2 system-ui,sans-serif}
+.prod-media.phones.hs{aspect-ratio:16/10;gap:12px;padding:16px 14px 10px}
+.prod-media.hs figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.prod-media.hs img{flex:1;min-height:0;height:auto;width:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;transform:none!important}
+.prod-media.hs figcaption{font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#a1a1aa;white-space:nowrap}
+.films3{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.films3 figure{margin:0}
+.f-main video{display:block;width:100%;max-height:min(78vh,760px);aspect-ratio:720/1560;object-fit:contain;background:#000;border-radius:18px;margin:0 auto}
+.f-main{display:flex;flex-direction:column;align-items:center}
+.f-main figcaption,.f-side figcaption{margin-top:8px;font-size:13.5px;line-height:1.45;color:#a1a1aa}
+.f-main figcaption b,.f-side figcaption b{color:#e4e4e7;font-weight:600}
+.f-side{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.f-side .films2-h{grid-column:1/-1;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.f-side .films2-h b{font:600 16px "Space Grotesk",sans-serif}
+.f-side .films2-h span{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.f-side video{width:100%;aspect-ratio:16/9;border-radius:8px;background:#000;display:block}
+.f-side figcaption{font-size:12px}
+.f-side .details{grid-column:1/-1;justify-self:start}
+@media (max-width:820px){.films3{grid-template-columns:1fr}.f-main video{max-height:70vh;width:auto;max-width:100%}}
+.films3{grid-template-columns:auto minmax(0,1fr);align-items:center}
+.f-main video{width:auto;height:min(76vh,720px);max-width:100%;max-height:none}
+.f-main figcaption{max-width:340px}
+@media (max-width:820px){.films3{grid-template-columns:1fr}.f-main video{height:auto;width:min(100%,360px)}}
