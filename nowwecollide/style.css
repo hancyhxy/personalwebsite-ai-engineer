@@ -796,3 +796,8 @@ body.is-opening .idtag,body.is-opening .rail,body.is-opening .ctx{opacity:0}
 .pf-i.li{fill:#0a66c2;background:#fff;border-radius:3px}
 @media (max-width:600px){.mx{padding:18px 16px}.bchips li{font-size:12px;padding:5px 9px}}
 .pf-x{display:inline-grid;place-items:center;height:20px;padding:0 4px;border-radius:5px;background:#ff2442;color:#fff;font:700 9.5px/1 system-ui,sans-serif;letter-spacing:.02em}
+
+/* phones: wide (landscape) clips sit in the vertical centre; the full-screen pill follows under the clip */
+.pm-wide,.phrow .pm-wide{top:50%;transform:translateY(-58%)}
+.pm-wide .pm-fs,.phrow .pm-wide .pm-fs{top:calc(100% + 14px)}
+.mx+.phrow{margin-top:40px}
