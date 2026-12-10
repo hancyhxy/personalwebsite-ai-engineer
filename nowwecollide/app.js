@@ -310,6 +310,8 @@
   drawer.querySelector('.dw-x').addEventListener('click', closeDrawer);
   // slide galleries inside the drawer (cloned from templates): arrows page by one slide, the counter follows the scroll
   dwBody.addEventListener('click', e => {
+    const th = e.target.closest('.sl-thumbs button');
+    if (th) { const tr = th.closest('[data-slider]').querySelector('.sl-track'); tr.scrollTo({ left: +th.dataset.i * tr.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); return; }
     const b = e.target.closest('.sl-prev,.sl-next'); if (!b) return;
     const tr = b.closest('[data-slider]').querySelector('.sl-track');
     tr.scrollBy({ left: (b.classList.contains('sl-next') ? 1 : -1) * tr.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
@@ -317,6 +319,7 @@
   dwBody.addEventListener('scroll', e => {
     const tr = e.target; if (!tr.classList || !tr.classList.contains('sl-track')) return;
     const n = tr.children.length, i = Math.round(tr.scrollLeft / tr.clientWidth) + 1;
+    tr.closest('[data-slider]').querySelectorAll('.sl-thumbs button').forEach((t, k) => t.classList.toggle('on', k === i - 1));
     tr.closest('[data-slider]').querySelector('.sl-n').textContent = `${String(i).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
   }, true);
 
