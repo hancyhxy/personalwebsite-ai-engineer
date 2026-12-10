@@ -2,6 +2,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = t => 1 - Math.pow(1 - t, 3);
 
   /* ---------- odometer numbers: every digit rolls on its own strip ---------- */
   function odoPrep(el) {
@@ -234,198 +235,6 @@
   addEventListener('resize', () => { measureJ(); x = target = -clamp((scrollY - jTop) / jTotal) * (n - 1) * innerWidth; kick(); });
   kick();
 
-  /* ---------- 03 Content × AI: title → chart → three regions → zoom into block 01 ---------- */
-  const cx = $('#cxai'), stage = $('#stage'), plot = $('#plot');
-  const wC = $('#wC'), wA = $('#wA'), wX = $('#wX');
-  const tC = $('#tC'), tA = $('#tA');
-  const grid = plot.querySelector('.gl'), axes = [...plot.querySelectorAll('.ax')];
-  const trend = $('#trend'), trendLbl = $('#trendlbl');
-  const dots = [...plot.querySelectorAll('.dot')];
-  const quads = [...plot.querySelectorAll('.q')];
-  const tools = $('#cxtools');
-  [...axes, trend].forEach(el => el.setAttribute('pathLength', '1'));
-  const seg = (p, a, b) => clamp((p - a) / (b - a));
-  const ease = t => 1 - Math.pow(1 - t, 3);
-  const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const back = t => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
-  let geo = null;
-
-  // works keep their place on the two axes but are nudged apart so no card or label covers another
-  dots.forEach(d => { d.dataset.x0 = d.style.getPropertyValue('--x'); d.dataset.y0 = d.style.getPropertyValue('--y'); });
-  function declutter() {
-    const W = plot.clientWidth, H = plot.clientHeight;
-    if (!W || !H) return;
-    const wide = innerWidth > 820, wasOrg = plot.classList.contains('org');
-    if (wasOrg) plot.classList.remove('org');
-    const cap = Math.round(H * 0.075);
-    // greedy: each work takes the free spot nearest to its true coordinates (spiral search);
-    // if the plot is too small, step down: smaller cards → name only → card only (details on hover)
-    const levels = [[44, ''], [40, 'lv-noem'], [36, 'lv-noem'], [36, 'lv-nolbl'], [32, 'lv-nolbl'], [28, 'lv-nolbl']];
-    const top = 4, bot = H - 4;
-    // fixed obstacles: the quadrant labels and the hand-written trend label
-    const pr0 = plot.getBoundingClientRect();
-    const obstacles = [...quads, trendLbl].map(el => { const r = el.getBoundingClientRect(); return { x: r.left - pr0.left + r.width / 2, w: r.width + 8, y: r.top - pr0.top - 4, up: 0, dn: r.height + 8 }; });
-    for (let li = 0; li < levels.length; li++) {
-      const [sz, cls] = levels[li];
-      if (wide) {
-        plot.style.setProperty('--s', Math.min(sz, Math.max(28, cap)) + 'px');
-        plot.classList.toggle('lv-noem', cls === 'lv-noem');
-        plot.classList.toggle('lv-nolbl', cls === 'lv-nolbl');
-      }
-      const B = dots.map(d => {
-        const l = d.querySelector('.lbl'), q = d.querySelector('.sq').offsetWidth;
-        return { w: Math.max(q, l.offsetWidth) + 6, up: q / 2 + 3, dn: q / 2 + (l.offsetHeight ? 4 + l.offsetHeight : 0) + 3, x: +d.dataset.x0 * W, y: (1 - +d.dataset.y0) * H };
-      });
-      const placed = obstacles.slice();
-      let fit = true;
-      const hit = (c, x, y) => placed.some(o => Math.abs(o.x - x) < (o.w + c.w) / 2 && Math.min(o.y + o.dn, y + c.dn) > Math.max(o.y - o.up, y - c.up));
-      B.forEach(c => {
-        const x0 = c.x, y0 = c.y;
-        let best = null;
-        for (let r = 0; r < Math.max(W, H) && !best; r += 5) {
-          const n = r ? Math.ceil(2 * Math.PI * r / 5) : 1;
-          for (let k = 0; k < n; k++) {
-            const t = k / n * 2 * Math.PI, x = x0 + r * Math.cos(t), y = y0 + r * Math.sin(t) * 0.8;
-            if (x < c.w / 2 || x > W - c.w / 2 || y < top + c.up || y > bot - c.dn) continue;
-            if (!hit(c, x, y)) { best = [x, y]; break; }
-          }
-        }
-        if (best) { c.x = best[0]; c.y = best[1]; } else fit = false;
-        placed.push(c);
-      });
-      B.forEach((b, i) => { dots[i].style.setProperty('--x', (b.x / W).toFixed(4)); dots[i].style.setProperty('--y', (1 - b.y / H).toFixed(4)); });
-      if (fit || !wide) break;
-    }
-    if (wasOrg) plot.classList.add('org');
-  }
-
-  function measure() {
-    const saved = plot.style.transform;
-    plot.style.transform = '';
-    [wC, wA, wX, ...dots].forEach(el => el.style.transform = '');
-    declutter();
-    if (typeof layoutGroups === 'function') layoutGroups();
-    const sr = stage.getBoundingClientRect(), pr = plot.getBoundingClientRect();
-    plot.style.setProperty('--pw', pr.width + 'px');
-    plot.style.setProperty('--ph', pr.height + 'px');
-    const word = (w, tt) => {
-      const a = w.querySelector('b').getBoundingClientRect(), b = tt.querySelector('b').getBoundingClientRect();
-      return { dx: b.left - a.left, dy: b.top - a.top, s: b.height / a.height };
-    };
-    const cxs = sr.left + sr.width / 2, cys = sr.top + sr.height / 2;
-    geo = {
-      C: word(wC, tC), A: word(wA, tA),
-      dots: dots.map(d => { const r = d.getBoundingClientRect(); return { ox: cxs - (r.left + r.width / 2), oy: cys - (r.top + r.height / 2) }; })
-    };
-    plot.style.transform = saved;
-  }
-
-  function renderChart() {
-    if (!geo) measure();
-    const total = cx.offsetHeight - innerHeight;
-    const p = reduce ? 0.88 : clamp(-cx.getBoundingClientRect().top / total);
-
-    // 1. words arrive: blur → sharp
-    const rev = (a, b) => { const k = ease(seg(p, a, b)); return { k, f: `blur(${(1 - k) * 14}px)`, y: (1 - k) * 36 }; };
-    const rc = rev(0, 0.06), rx = rev(0.04, 0.1), ra = rev(0.08, 0.14);
-    // 2. decompose into axes
-    const m = inOut(seg(p, 0.2, 0.34));
-    const place = (el, r, g) => {
-      el.style.opacity = r.k * (1 - seg(p, 0.32, 0.36));
-      el.style.filter = r.f;
-      el.style.transform = `translate(${g.dx * m}px,${g.dy * m + r.y * (1 - m)}px) scale(${1 + (g.s - 1) * m})`;
-      el.querySelector('i').style.opacity = 1 - seg(p, 0.2, 0.25);
-    };
-    place(wC, rc, geo.C); place(wA, ra, geo.A);
-    wX.style.opacity = rx.k * (1 - seg(p, 0.2, 0.25));
-    wX.style.filter = rx.f;
-    wX.style.transform = `translateY(${rx.y}px) rotate(${seg(p, 0.2, 0.26) * 90}deg) scale(${1 - seg(p, 0.2, 0.26) * .6})`;
-    tC.style.opacity = tA.style.opacity = seg(p, 0.32, 0.37);
-    axes.forEach(a => a.style.strokeDashoffset = 1 - ease(seg(p, 0.24, 0.38)));
-    grid.style.opacity = ease(seg(p, 0.3, 0.4));
-    // 3. works fly in with a spring
-    dots.forEach((d, i) => {
-      const t = seg(p, 0.44 + i * 0.0045, 0.52 + i * 0.0045);
-      const e = back(t), g = geo.dots[i];
-      d.style.opacity = clamp(t * 3);
-      d.style.transform = `translate(-50%,-50%) translate(${g.ox * (1 - e)}px,${g.oy * (1 - e)}px) scale(${0.25 + 0.75 * e}) rotate(${(1 - e) * -18}deg)`;
-      d.style.pointerEvents = t > 0.9 ? 'auto' : 'none';
-    });
-    // 4. the logic: quadrants, trend arrow, then a light frame around each block
-    quads.forEach((q, i) => q.style.opacity = ease(seg(p, 0.75 + i * 0.012, 0.82 + i * 0.012)));
-    trend.style.strokeDashoffset = 1 - inOut(seg(p, 0.78, 0.9));
-    trend.style.opacity = p > 0.78 ? 1 : 0;
-    trendLbl.style.opacity = ease(seg(p, 0.86, 0.92));
-    tools.classList.toggle('show', p > 0.72);
-  }
-  let chartRaf = 0;
-  addEventListener('scroll', () => { if (!chartRaf) chartRaf = requestAnimationFrame(() => { chartRaf = 0; renderChart(); }); }, { passive: true });
-  addEventListener('resize', () => { geo = null; renderChart(); });
-  document.fonts && document.fonts.ready.then(() => { geo = null; renderChart(); });
-  renderChart();
-
-  // hover a work: coordinates readout; hover a region: light up its works
-  const readout = $('#readout');
-  dots.forEach(d => {
-    d.addEventListener('mouseenter', () => {
-      plot.classList.add('hovering');
-      const x = Math.round(parseFloat(d.style.getPropertyValue('--x')) * 100);
-      const y = Math.round(parseFloat(d.style.getPropertyValue('--y')) * 100);
-      readout.innerHTML = `AI → agent&nbsp;&nbsp;${x}<br>Content → story&nbsp;&nbsp;${y}`;
-      readout.classList.add('on');
-    });
-    d.addEventListener('mouseleave', () => { plot.classList.remove('hovering'); readout.classList.remove('on'); });
-  });
-
-  // Map ↔ Cluster view and block focus, both persistent on the chart
-  const groups = { c: [], b: [], p: [] };
-  dots.forEach(d => groups[d.dataset.blk].push(d));
-  const gl = { c: 0, b: 0.345, p: 0.69 }, GW = 0.31;
-  var layoutGroups = () => {
-    const W = plot.clientWidth, H = plot.clientHeight;
-    if (!W || !H) return;
-    const narrow = innerWidth <= 820;
-    // per block: as many columns as needed so every row fits under the block header; one name line per card
-    Object.entries(groups).forEach(([g, list]) => {
-      if (!list.length) return;
-      const grp = plot.querySelector('.grp[data-g="' + g + '"]');
-      let head = 0;
-      if (grp) [...grp.children].forEach(c => { if (getComputedStyle(c).display !== 'none') head = Math.max(head, c.offsetTop + c.offsetHeight); });
-      head += 12;
-      const q = list[0].querySelector('.sq').offsetWidth || 40;
-      const cellH = q + (narrow ? 8 : 24), availH = H - head - 8;
-      let cols = narrow ? 2 : 3;
-      while (cols < 8 && Math.ceil(list.length / cols) * cellH > availH) cols++;
-      const rows = Math.ceil(list.length / cols), rowH = Math.min(cellH * 1.4, availH / rows);
-      const cw = GW * W * 0.92 / cols;
-      list.forEach((d, i) => {
-        const col = i % cols, row = Math.floor(i / cols);
-        d.style.setProperty('--gx', gl[g] + GW * (0.04 + 0.92 * (col + 0.5) / cols));
-        d.style.setProperty('--gy', (head + row * rowH + 3 + q / 2) / H);
-        d.style.setProperty('--cw', Math.floor(cw - 4) + 'px');
-      });
-    });
-  };
-  layoutGroups();
-  addEventListener('resize', layoutGroups);
-  const viewBtns = [...tools.querySelectorAll('[data-view]')], chipBtns = [...tools.querySelectorAll('[data-g]')];
-  const grps = [...plot.querySelectorAll('.grp')];
-  let focusG = 'all';
-  function setView(v) {
-    plot.classList.toggle('org', v === 'org');
-    viewBtns.forEach(b => b.classList.toggle('on', b.dataset.view === v));
-  }
-  function setFocus(g) {
-    focusG = g;
-    chipBtns.forEach(b => b.classList.toggle('on', b.dataset.g === g));
-    plot.classList.toggle('focusing', g !== 'all');
-    dots.forEach(d => d.classList.toggle('hl', d.dataset.blk === g));
-    grps.forEach(el => el.classList.toggle('hl', el.dataset.g === g));
-  }
-  viewBtns.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
-  chipBtns.forEach(b => b.addEventListener('click', () => setFocus(b.dataset.g === focusG ? 'all' : b.dataset.g)));
-  grps.forEach(el => el.addEventListener('click', e => { if (e.target.closest('a')) return; setFocus(el.dataset.g === focusG ? 'all' : el.dataset.g); }));
-
   /* ---------- reveal-on-scroll, counters, pipeline rail ---------- */
   document.querySelectorAll('.tiles .tile').forEach((t, i) => t.style.transitionDelay = (i * 0.025) + 's');
   const countUp = el => {
@@ -540,19 +349,18 @@
     h.classList.add('split');
   });
 
-  /* ---------- wheel / keys step through exact frames in the journey and the chart ---------- */
-  const stopsP = [0.17, 0.43, 0.73, 1];
+  /* ---------- wheel / keys step through exact frames in the journey ---------- */
+  const res = $('#results');
   function stops() {
     const absTop = el => el.getBoundingClientRect().top + scrollY;
     const jt = absTop(journey), jT = journey.offsetHeight - innerHeight;
     const list = [];
     for (let i = 0; i < n; i++) list.push(jt + jT * i / (n - 1));
-    const ct = absTop(cx), cT = cx.offsetHeight - innerHeight;
-    stopsP.forEach(p => list.push(ct + cT * p));
-    // below the chart: one stop per block (a sub-heading travels with the block under it), long blocks get even inner stops
+    list.push(absTop(res));
+    // below the results: one stop per block (a sub-heading travels with the block under it), long blocks get even inner stops
     const maxY = document.documentElement.scrollHeight - innerHeight, off = innerWidth < 700 ? 64 : 84;
     const blocks = [];
-    let sec = cx.nextElementSibling;
+    let sec = res.nextElementSibling;
     while (sec) {
       if (sec.offsetHeight) {
         const w = sec.querySelector(':scope > .wrap');
@@ -590,7 +398,6 @@
   function stepDir(dir) {
     const S = stops(), y = scrollY;
     const first = S[0], last = S[S.length - 1];
-    // capture from the intro down to the last chart frame
     if (y < first - innerHeight - 4 || y > last + 4) return false;
     if (dir > 0) {
       if (y >= last - 4) return false;
@@ -631,7 +438,7 @@
   const CH = [
     ['#intro', 'Hi', 'Sydney · for Now We Collide'],
     ['#journey', 'Journey', 'Parsons → Alibaba → ByteDance → creator → UTS'],
-    ['#cxai', 'Content × AI', '51 real works on two axes'],
+    ['#results', 'Results', 'What AI changed in our studio'],
     ['#studio', '01 Studio', 'Three accounts, one AI pipeline'],
     ['#products', '02 Products', 'Hey Atu · Han Studio'],
     ['#practice', '03 Practice', 'Products, music, stories, tools'],
@@ -667,9 +474,7 @@
   }
   railLinks.forEach((a, i) => a.addEventListener('click', e => {
     e.preventDefault();
-    const el = secs[i], top = el.getBoundingClientRect().top + scrollY; let to = top;
-    if (el.id === 'cxai') to = top + (el.offsetHeight - innerHeight) * stopsP[stopsP.length - 1];
-    glide(to, 1100);
+    glide(secs[i].getBoundingClientRect().top + scrollY, 1100);
   }));
 
   /* ---------- particle field: one quiet cloud that re-forms for each chapter ---------- */
@@ -694,7 +499,7 @@
     const shapes = {
       intro: () => glyph('X', 330),
       journey: () => [],
-      cxai: () => [],
+      results: () => [],
       studio: () => sample((c, w, h) => { c.beginPath(); c.moveTo(110, 70); c.lineTo(290, 180); c.lineTo(110, 290); c.closePath(); c.fill(); }),
       products: () => sample((c, w, h) => { c.lineWidth = 16; const r = 40; c.beginPath(); c.roundRect ? c.roundRect(105, 20, 150, 320, r) : c.rect(105, 20, 150, 320); c.stroke(); c.beginPath(); c.arc(180, 300, 0, 0, 7); c.stroke(); }),
       practice: () => sample((c, w, h) => { c.lineWidth = 7; [40, 80, 120, 160].forEach(r => { c.beginPath(); c.arc(180, 180, r, 0, 6.29); c.stroke(); }); }),
@@ -702,14 +507,14 @@
     };
     const cache = {};
     let scene = '', place = { cx: .72, cy: .5, size: .62 }, alpha = 0, alphaT = 0;
-    const PLACE = { intro: { cx: .7, cy: .5, size: .7 }, cxai: { cx: .5, cy: .55, size: .9 }, studio: { cx: .8, cy: .3, size: .42 }, products: { cx: .82, cy: .32, size: .46 }, practice: { cx: .82, cy: .3, size: .44 }, earlier: { cx: .82, cy: .3, size: .42 } };
+    const PLACE = { intro: { cx: .7, cy: .5, size: .7 }, results: { cx: .5, cy: .55, size: .9 }, studio: { cx: .8, cy: .3, size: .42 }, products: { cx: .82, cy: .32, size: .46 }, practice: { cx: .82, cy: .3, size: .44 }, earlier: { cx: .82, cy: .3, size: .42 } };
     function setScene(k) {
       if (k === scene) return;
       scene = k;
       const loose = k.endsWith('~'), key = k.replace('~', '');
       const pts = loose ? [] : (cache[key] = cache[key] || (shapes[key] ? shapes[key]() : []));
       place = PLACE[key] || place;
-      alphaT = key === 'journey' ? 0 : key === 'cxai' || loose ? .3 : .6;
+      alphaT = key === 'journey' ? 0 : key === 'results' || loose ? .3 : .6;
       const ar = W / H || 1.6;
       P.forEach((p, i) => {
         if (pts.length && i < pts.length * 1.6) {
