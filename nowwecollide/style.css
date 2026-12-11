@@ -953,3 +953,10 @@ body *::-webkit-scrollbar-thumb:hover{background:#555a63}
 .tt-old{line-height:1;font-size:.6em}
 .tt-old b,.tt-new b{font:inherit;line-height:1}
 .tt-new{line-height:1}
+
+/* brand matrix: six named brands as the hero, the rest folded into one chip */
+.bchips.big{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:stretch}
+.bchips.big li.k{display:flex;align-items:center;justify-content:center;min-height:84px;padding:14px 10px;border-radius:12px;font:600 clamp(20px,1.9vw,26px)/1.1 "Space Grotesk",sans-serif;text-align:center;letter-spacing:-.01em}
+.bchips.big li.more{grid-column:1/-1;justify-self:start;padding:6px 12px;font-size:13px;color:#a1a1aa;border-color:#ffffff22;background:transparent}
+@media (max-width:900px){.bchips.big{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:480px){.bchips.big li.k{min-height:64px;font-size:18px}}
